@@ -136,6 +136,22 @@ def build_indofloods_events_dataset() -> pd.DataFrame:
     return events_df
 
 
+def clean_coordinate_records(df: pd.DataFrame) -> pd.DataFrame:
+    """Drop rows with missing, out-of-India-bounds, or duplicate coordinates."""
+    cleaned = df.dropna(subset=["latitude", "longitude"]).copy()
+    cleaned["latitude"] = pd.to_numeric(cleaned["latitude"], errors="coerce")
+    cleaned["longitude"] = pd.to_numeric(cleaned["longitude"], errors="coerce")
+    cleaned = cleaned.dropna(subset=["latitude", "longitude"]).copy()
+    valid_bounds = (
+        cleaned["latitude"].between(6.0, 38.0)
+        & cleaned["longitude"].between(68.0, 98.0)
+    )
+    cleaned = cleaned.loc[valid_bounds].copy()
+    if "shapeID" in cleaned.columns:
+        cleaned = cleaned.drop_duplicates(subset=["shapeID"])
+    return cleaned.drop_duplicates(subset=["latitude", "longitude"]).reset_index(drop=True)
+
+
 def run_preprocessing(force_refresh_env: bool = False) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     """Clean, integrate, and preprocess district observations and INDOFLOODS validation gauges."""
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
@@ -159,13 +175,7 @@ def run_preprocessing(force_refresh_env: bool = False) -> tuple[pd.DataFrame, pd
     raw_matched_count = len(combined)
 
     # Coordinate validity & duplicate removal (FR-04)
-    combined = combined.dropna(subset=["latitude", "longitude"]).copy()
-    valid_bounds = (
-        (combined["latitude"].between(6.0, 38.0))
-        & (combined["longitude"].between(68.0, 98.0))
-    )
-    combined = combined.loc[valid_bounds].copy()
-    combined = combined.drop_duplicates(subset=["shapeID"]).drop_duplicates(subset=["latitude", "longitude"]).reset_index(drop=True)
+    combined = clean_coordinate_records(combined)
     dedup_count = len(combined)
 
     # Spatial river distance in projected CRS EPSG:7755

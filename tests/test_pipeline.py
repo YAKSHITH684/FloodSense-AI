@@ -12,6 +12,7 @@ import pytest
 from src.config import FEATURE_COLUMNS, MODELS_DIR, PROCESSED_DIR, RISK_COLORS
 from src.gis_analysis import load_administrative_boundaries, perform_spatial_join
 from src.predict import classify_risk_level, load_trained_model, predict_susceptibility
+from src.preprocessing import clean_coordinate_records
 
 
 def test_risk_classification_thresholds():
@@ -70,3 +71,59 @@ def test_models_and_metrics_exist_and_predict_valid_probabilities():
         preds = predict_susceptibility(sample, model_name=model_name, model=model)
         assert preds["susceptibility_score"].between(0.0, 1.0).all()
         assert set(preds["risk_category"]).issubset({"Low", "Moderate", "High"})
+
+
+def test_missing_feature_values_handled_by_pipeline():
+    ds_path = PROCESSED_DIR / "flood_dataset.csv"
+    if not ds_path.exists() or not (MODELS_DIR / "random_forest.joblib").exists():
+        pytest.skip("Processed dataset or trained model missing.")
+    sample = pd.read_csv(ds_path).head(4).copy()
+    sample.loc[0, "elevation_m"] = float("nan")
+    sample.loc[1, "rainfall_mm"] = float("nan")
+    sample.loc[2, "land_cover"] = None
+    preds = predict_susceptibility(sample, model_name="random_forest")
+    assert preds["susceptibility_score"].notna().all()
+    assert preds["susceptibility_score"].between(0.0, 1.0).all()
+
+
+def test_invalid_coordinates_excluded():
+    raw = pd.DataFrame(
+        [
+            {"shapeID": "A", "latitude": 25.6, "longitude": 85.1},
+            {"shapeID": "A_dup", "latitude": 25.6, "longitude": 85.1},  # duplicate coords
+            {"shapeID": "B_nan", "latitude": None, "longitude": 77.2},  # missing lat
+            {"shapeID": "C_oob", "latitude": 99.5, "longitude": 80.0},  # invalid lat
+            {"shapeID": "D_oob", "latitude": 19.0, "longitude": -12.0},  # outside India
+        ]
+    )
+    cleaned = clean_coordinate_records(raw)
+    assert len(cleaned) == 1
+    assert cleaned.iloc[0]["shapeID"] == "A"
+
+
+def test_risk_filter_on_folium_map():
+    preds_path = PROCESSED_DIR / "flood_predictions.csv"
+    if not preds_path.exists():
+        pytest.skip("Processed predictions missing.")
+    from app import UI_RISK_COLORS, build_folium_map
+
+    preds = pd.read_csv(preds_path)
+    high_only = preds[preds["risk_category"] == "High"].head(15).copy()
+    fmap = build_folium_map(
+        df_filtered=high_only,
+        dist_geo=None,
+        states_geo=None,
+        rivers_geo=None,
+        indo_df=None,
+        villages_df=None,
+        show_districts=False,
+        show_states=False,
+        show_rivers=False,
+        show_villages=False,
+        show_indofloods=False,
+    )
+    html = fmap.get_root().render()
+    assert len(html) > 1000
+    assert high_only.iloc[0]["location_name"] in html
+    assert UI_RISK_COLORS["High"] in html
+    assert UI_RISK_COLORS["Low"] not in html
