@@ -1,0 +1,157 @@
+gauge_id,station,river,basin,state,latitude,longitude,start_date,end_date,level_entries,rainfall_mm,monsoon_rainfall_mm,elevation_m,slope_deg,land_cover_code,land_cover
+INDOFLOODS-gauge-394,Biligundulu,Cauvery,Cauvery,Karnataka,12.18,77.73,1971-08-30,2020-05-27,17715,833.58,380.2,257.5,1.285,80,Permanent water bodies
+INDOFLOODS-gauge-560,Burhanpur,Tapi,Tapi,Madhya Pradesh,21.2994,76.235,1972-09-14,2019-08-20,16611,940.38,838.3,214.5,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-571,Pauni,Godavari/Pranhita/ Wainganga,Godavari,Maharashtra,20.7947,79.6478,1964-09-21,2020-05-27,15744,1296.2,1147.69,216.5,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-361,T.k.halli,Cauvery/Shimsha,Cauvery,Karnataka,12.4167,77.1925,1978-06-12,2020-05-27,14021,853.16,430.2,581.0,1.687,30,Grassland
+INDOFLOODS-gauge-364,Bantwal,Nethravathi,West flowing rivers from Tadri to Kanyakumari,Karnataka,12.8844,75.0431,1970-11-01,2020-05-27,17567,3566.92,2967.6,4.63,0.868,80,Permanent water bodies
+INDOFLOODS-gauge-349,Santeguli,Aghanashini,West flowing rivers from Tadri to Kanyakumari,Karnataka,14.4344,74.5861,1988-06-01,2020-05-27,11364,2777.89,2380.19,10.5,0.478,80,Permanent water bodies
+INDOFLOODS-gauge-429,Thumpamon,Pamba/Achankovil,West Flowing Rivers From Tadri to Kanyakumari,Kerala,9.22,76.71,1977-12-21,2020-05-27,15052,2222.59,1134.85,28.02,4.623,10,Tree cover
+INDOFLOODS-gauge-427,Kallooppara,Pampa/Manimala,West Flowing Rivers From Tadri to Kanyakumari,Kerala,9.4036,76.6503,1985-06-19,2020-05-27,12295,2308.91,1211.81,1.5,0.253,80,Permanent water bodies
+INDOFLOODS-gauge-396,Yennehole,Swarna/Yennehole,West flowing rivers from Tadri to Kanyakumari,Karnataka,13.2942,74.9808,1989-07-24,2020-05-27,10807,3481.39,2940.49,17.0,2.228,80,Permanent water bodies
+INDOFLOODS-gauge-29,Mantralayam,Krishna/Tungabha dra,Krishna,Andhra Pradesh,15.9483,77.4264,1972-06-01,2020-05-27,17266,677.35,472.91,305.5,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-130,Jagdalpur,Godavari/ Indravati,Godavari,Chhattisgarh,19.1081,82.0228,1965-06-01,2020-05-27,19354,1548.64,1254.68,534.0,0.939,80,Permanent water bodies
+INDOFLOODS-gauge-1059,Domohani ,Brahmaputra/ Teesta,Ganga - Brahmaputra -Meghna/Barak,West Bengal,26.5628,88.7583,2010-06-01,2020-10-31,1304,2041.31,1575.8,83.0,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-85,Srikakulam,Nagavali,East flowing rivers between Mahanadi and Pennar,Andhra Pradesh,18.3133,83.8842,1990-08-25,2020-05-27,10778,1297.82,848.61,7.0,1.323,80,Permanent water bodies
+INDOFLOODS-gauge-397,Gokak falls,Krishna/ Ghataprabha,Krishna,Karnataka,16.19,74.7914,1971-07-14,2019-08-20,14284,937.29,739.55,546.74,7.516,80,Permanent water bodies
+INDOFLOODS-gauge-739,Anandapur,Baitarni, Brahmni - Baitarni,Odisha,21.2111,86.1206,1972-03-07,2020-05-27,17560,1595.04,1170.51,31.5,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-372,Addoor,Gurupur,West flowing rivers from Tadri to Kanyakumari,Karnataka,12.9303,74.9531,2003-07-17,2020-05-27,5345,3606.85,3009.64,1.0,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-679,Yelli,Godavari,Godavari,Maharashtra,19.0439,77.4556,1978-06-01,2020-05-27,11962,858.19,716.93,335.0,1.096,80,Permanent water bodies
+INDOFLOODS-gauge-643,Terwad (seasonal),Krishna/ Panchganga,Krishna,Maharashtra,16.6753,74.5736,1979-08-22,2020-05-27,12115,993.93,828.05,528.0,0.311,20,Shrubland
+INDOFLOODS-gauge-32,Bawapuram,Krishna/ Tungabhadra,Krishna,Andhra Pradesh,15.8833,77.9572,1965-06-01,2020-05-27,19670,717.42,499.48,270.0,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-650,Yerli,Tapi/Purna,Tapi,Maharashtra,20.9358,76.4756,1973-04-09,2019-08-20,14310,891.67,781.28,215.5,1.483,80,Permanent water bodies
+INDOFLOODS-gauge-472,Hoshangabad,Narmada,Narmada,Madhya Pradesh,22.7561,77.7328,1972-09-16,2020-05-27,17269,1307.25,1201.79,286.5,8.923,30,Grassland
+INDOFLOODS-gauge-636,Gopalkheda,Tapi/Purna,Tapi,Maharashtra,20.8742,76.9897,1977-06-01,2019-08-20,13264,926.15,810.73,237.0,8.017,80,Permanent water bodies
+INDOFLOODS-gauge-707,Govindapur (nh5 road bridge),Burhabalang,Subernarekha,Odisha,21.55,86.92,1992-03-07,2020-05-27,10023,1720.83,1217.73,7.26,1.663,40,Cropland
+INDOFLOODS-gauge-562,Purna at gopalkheda,Tapi/Purna,Tapi,Maharashtra,20.8742,76.9897,1977-06-01,2020-05-27,12692,926.15,810.73,237.0,8.017,80,Permanent water bodies
+INDOFLOODS-gauge-440,Pattazhy,Kallada,West Flowing Rivers From Tadri to Kanyakumari,Kerala,9.0728,76.7611,1978-04-20,2020-05-27,15094,2071.58,1007.31,2.5,5.739,80,Permanent water bodies
+INDOFLOODS-gauge-768,Kashinagar,Vamsadhara,East flowing rivers between Mahanadi and Pennar,Odisha,18.8483,83.8731,2014-01-01,2020-05-27,2293,1326.31,912.62,51.0,1.425,80,Permanent water bodies
+INDOFLOODS-gauge-1050,Tufanganj,"Brahmaputra/ Torsa/
+Raidak-i",Ganga - Brahmaputra -Meghna/Barak,West Bengal,26.3089,89.6756,2012-06-02,2020-10-31,1023,2092.89,1477.92,32.0,6.13,80,Permanent water bodies
+INDOFLOODS-gauge-509,Mohanpur,Kangsabati,Ganga,Madhya Pradesh,24.83,78.08,2010-06-15,2020-08-28,1160,891.31,803.28,352.8,8.572,10,Tree cover
+INDOFLOODS-gauge-852,Kuzhithurai,Thambraparni,West Flowing Rivers From Tadri to Kanyakumari,Tamil Nadu,8.3053,77.1856,2000-11-01,2020-05-27,6464,1519.49,625.64,1.0,0.522,80,Permanent water bodies
+INDOFLOODS-gauge-417,Kumbidi,Bharathapuzha,West Flowing Rivers From Tadri to Kanyakumari,Kerala,10.85,76.02,1979-05-01,2020-05-27,13836,2144.06,1371.37,3.5,0.632,80,Permanent water bodies
+INDOFLOODS-gauge-609,Bamni (balharsha),Wardha,Godavari,Maharashtra,19.81,79.38,1965-12-01,2020-05-27,19554,1175.73,1024.18,171.34,2.331,40,Cropland
+INDOFLOODS-gauge-612,Takli,Krishna/Bhima,Krishna,Maharashtra,17.4131,75.8478,1965-06-01,2020-05-27,19424,613.27,451.36,413.0,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-369,Haralahalli,Krishna/Tungabhadra,Krishna,Karnataka,14.8306,75.6744,1966-12-13,2020-05-27,18595,893.32,611.32,506.0,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-715,Purushottampur,Rushikulya,East flowing rivers between Mahanadi and Pennar,Odisha,19.5167,84.8833,1989-06-14,2020-05-27,10420,1487.12,1064.8,13.49,0.643,30,Grassland
+INDOFLOODS-gauge-319,T. bekkupe,Cauvery/Arkavathi,Cauvery,Karnataka,12.5172,77.4369,2003-09-29,2020-05-27,4911,833.09,412.72,608.53,1.53,10,Tree cover
+INDOFLOODS-gauge-858,Theni,Vaigai/Suruliar,East flowing rivers between Pennar Kanyakumari,Tamil Nadu,10.0011,77.485,1978-06-01,2020-05-27,15068,1125.46,462.93,281.0,8.296,10,Tree cover
+INDOFLOODS-gauge-939,Nizam sagar(stat govt. site),Godavari/Manjira,Godavari,Telangana,18.2167,77.9406,2018-01-01,2020-05-27,837,851.05,681.41,426.89,8.251,30,Grassland
+INDOFLOODS-gauge-355,Sakleshpur,Cauvery/,Cauvery,Karnataka,12.9528,75.7856,2002-04-05,2020-05-27,6444,2701.29,2193.86,888.5,5.435,80,Permanent water bodies
+INDOFLOODS-gauge-678,Kurundwad,Krishna,Krishna,Maharashtra,16.6836,74.6031,1972-05-01,2020-05-27,17315,959.33,795.23,525.5,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-724,Gunupur,Vamsadhara,East flowing rivers between Mahanadi and Pennar,Odisha,19.0833,83.8056,1989-06-15,2020-05-27,8749,1331.37,932.53,78.43,0.722,80,Permanent water bodies
+INDOFLOODS-gauge-759,Jenapur,Brahmani, Brahmni - Baitarni,Odisha,20.8897,86.0142,1990-01-01,2020-05-27,11059,1599.43,1175.78,23.33,1.475,10,Tree cover
+INDOFLOODS-gauge-879,Avarankuppam,Palar,East flowing rivers between Pennar Kanyakumari,Tamil Nadu,12.6842,78.5394,1978-06-07,2020-05-27,7330,901.24,429.65,365.73,2.721,30,Grassland
+INDOFLOODS-gauge-526,Barmanghat,Narmada,Narmada,Madhya Pradesh,23.0308,79.0156,1971-11-20,2020-05-27,16994,1293.18,1187.23,311.89,11.722,30,Grassland
+INDOFLOODS-gauge-640,Dhond,Krishna/Bhima,Krishna,Maharashtra,18.4739,74.5764,1967-12-01,2019-08-20,14665,784.2,645.92,497.0,3.852,40,Cropland
+INDOFLOODS-gauge-681,Samdoli (seasonal),Krishna/Varna,Krishna,Maharashtra,16.855,74.4967,1964-12-01,2020-05-27,16662,987.38,833.47,532.0,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-589,Arjunwad (seasonal),Krishna,Krishna,Maharashtra,16.7808,74.6333,1969-01-01,2020-05-27,17213,898.66,740.94,529.0,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-412,Kalampur,Muvattupuzha/,West Flowing Rivers From Tadri to Kanyakumari,Kerala,9.9906,76.6322,1986-06-23,2020-05-27,12021,2151.87,1191.0,9.0,5.749,80,Permanent water bodies
+INDOFLOODS-gauge-428,Kidangoor,Meenachil,West Flowing Rivers From Tadri to Kanyakumari,Kerala,9.6756,76.6056,1985-07-02,2019-12-07,12370,2378.14,1307.41,10.81,17.961,80,Permanent water bodies
+INDOFLOODS-gauge-370,Pulikukku,Kumaradhara,West flowing rivers from Tadri to Kanyakumari,Karnataka,14.03,75.29,2018-01-08,2020-05-27,330,2206.83,1822.53,659.9,2.268,40,Cropland
+INDOFLOODS-gauge-1085,Harinkhola,Bhagirathi/Damodar/ Mundeswari,Ganga - Brahmaputra -Meghna/Barak,West Bengal,22.8381,87.9031,2012-06-19,2020-10-30,919,1486.14,1075.51,4.0,13.126,80,Permanent water bodies
+INDOFLOODS-gauge-208,Nanipalsan,Damanganga,West flowing rivers from  Tapi to Tadri,Gujarat,20.2028,73.2811,1983-10-01,2019-08-20,10628,2064.85,1954.97,95.0,7.203,80,Permanent water bodies
+INDOFLOODS-gauge-846,Nellithurai,Cauvery/Bhavani,Cauvery,Tamil Nadu,11.2878,76.8911,1979-06-01,2020-05-27,14366,979.12,478.53,304.0,2.661,80,Permanent water bodies
+INDOFLOODS-gauge-308,Jamshedpur,Subarnarekha,Subarnarekha,Jharkhand,22.8156,86.2161,1972-02-01,2020-05-27,17033,1485.15,1165.6,117.0,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-438,Malakkara,Pampa,West Flowing Rivers From Tadri to Kanyakumari,Kerala,9.3325,76.6631,1985-06-19,2020-05-27,12358,2289.96,1194.15,0.0,6.781,80,Permanent water bodies
+INDOFLOODS-gauge-1086,Hasimara,Brahmaputra/ Torsa,Ganga - Brahmaputra -Meghna/Barak,West Bengal,26.7292,89.3236,2010-06-01,2020-10-31,1289,1879.24,1398.78,112.0,1.42,60,Bare / sparse vegetation
+INDOFLOODS-gauge-388,Narayanpur dam,Krishna,Krishna,Karnataka,16.1833,76.1833,2016-12-16,2020-05-27,837,577.6,382.06,490.5,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-830,Kodumudi,Cauvery,Cauvery,Tamil Nadu,11.0811,77.8903,1971-06-21,2020-05-27,17569,753.79,274.72,121.5,0.0,30,Grassland
+INDOFLOODS-gauge-861,Paramakudi,Vaigai,East flowing rivers between Pennar Kanyakumari,Tamil Nadu,9.5531,78.5861,1971-11-03,2020-05-27,2845,970.23,250.48,37.6,0.26,60,Bare / sparse vegetation
+INDOFLOODS-gauge-196,Garudeshwar,Narmada,Narmada,Gujarat,21.885,73.6544,1972-03-22,2020-04-23,16207,1143.77,1091.86,11.5,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-1056,Katwa,Bhagirathi-II (WB)*,Ganga,West Bengal,23.65,88.14,2010-07-14,2013-10-31,472,1349.05,964.99,10.0,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-727,Jamsholaghat,Subarnarekha,Subarnarekha,Odisha,22.2197,86.7167,2004-06-17,2020-05-27,1923,1539.39,1131.62,44.0,3.085,80,Permanent water bodies
+INDOFLOODS-gauge-431,Pulamanthole,Bharathapuzha/Pulanthodu,West Flowing Rivers From Tadri to Kanyakumari,Kerala,10.8992,76.1972,1986-02-17,2020-05-27,12148,2013.88,1284.54,11.5,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-603,Wadakbal,Krishna/ Bhima/Sina,Krishna,Maharashtra,17.5342,75.885,1965-06-01,2020-05-27,14848,639.59,476.56,419.0,3.959,20,Shrubland
+INDOFLOODS-gauge-363,Malkhed,Krishna/Bhima/Ka gna,Krishna,Karnataka,17.2031,77.1572,1990-08-15,2019-08-20,10206,767.65,581.63,393.58,0.343,80,Permanent water bodies
+INDOFLOODS-gauge-346,Avershe,Sita,West flowing rivers from Tadri to Kanyakumari,Karnataka,13.5214,74.88,2002-06-25,2020-05-27,6034,3357.7,2847.84,13.0,1.16,30,Grassland
+INDOFLOODS-gauge-324,Shimoga,Krishna/Tungabhadra,Krishna,Karnataka,13.9269,75.585,1972-01-22,2020-05-27,16912,1894.57,1521.64,560.0,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-872,Musiri,Cauvery,Cauvery,Tamil Nadu,10.9433,78.435,1972-06-02,2020-05-27,15981,805.47,278.69,85.24,0.356,60,Bare / sparse vegetation
+INDOFLOODS-gauge-642,Narsingpur,Krishna/Bhima,Krishna,Maharashtra,17.9722,75.1392,1966-12-01,2019-08-20,18376,585.06,446.54,449.0,0.667,80,Permanent water bodies
+INDOFLOODS-gauge-884,Urachikottai,Cauvery,Cauvery,Tamil Nadu,11.4778,77.7,1979-06-01,2020-05-27,14604,742.35,290.88,158.0,0.0,30,Grassland
+INDOFLOODS-gauge-682,Sarati,Krishna/Bhima/ Nira,Krishna,Maharashtra,17.9114,75.0075,1965-06-01,2019-08-20,14289,581.7,444.09,468.0,0.843,80,Permanent water bodies
+INDOFLOODS-gauge-916,Singur dam,Godavari/Manjira,Godavari,Telangana,17.75,77.9283,2018-05-31,2020-05-27,587,834.04,650.89,524.18,15.524,50,Built-up
+INDOFLOODS-gauge-420,Neeleeswaram,Periyar,West Flowing Rivers From Tadri to Kanyakumari,Kerala,10.1833,76.5,1971-03-16,2019-08-20,17571,2260.31,1317.37,18.98,15.221,10,Tree cover
+INDOFLOODS-gauge-654,Warunji,Krishna/Koyna,Krishna,Maharashtra,17.2722,74.165,1966-01-01,2020-05-27,19414,1329.26,1169.88,553.0,0.474,80,Permanent water bodies
+INDOFLOODS-gauge-318,Haladi,Haladi,West flowing rivers from Tadri to Kanyakumari,Karnataka,13.5811,74.8536,1985-12-30,2020-05-27,12249,3348.47,2840.69,2.0,7.514,80,Permanent water bodies
+INDOFLOODS-gauge-731,Rajghat,Subarnarekha,Subarnarekha,Odisha,21.7678,87.1642,2017-01-01,2020-05-27,959,1684.76,1200.63,4.0,6.072,80,Permanent water bodies
+INDOFLOODS-gauge-423,Ayilam,Vamanapuram,West Flowing Rivers From Tadri to Kanyakumari,Kerala,8.715,76.85,1978-12-01,2020-05-27,14630,1926.69,902.76,2.0,0.538,10,Tree cover
+INDOFLOODS-gauge-1076,Berhampore,Bhagirathi,Ganga - Brahmaputra -Meghna/Barak,West Bengal,24.0911,88.2431,2010-06-18,2013-10-31,441,1296.12,918.5,14.0,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-403,Kuttyadi,Kuttyadi,West Flowing Rivers From Tadri to Kanyakumari,Kerala,11.625,75.7844,2000-03-13,2020-05-27,7094,2496.88,1777.67,6.0,4.096,10,Tree cover
+INDOFLOODS-gauge-1095,Gheropara        ,Bhagirathi/Ajoy,Ganga - Brahmaputra -Meghna/Barak,West Bengal,23.6167,87.7008,2010-06-03,2020-10-31,1176,1348.67,989.34,37.19,1.022,80,Permanent water bodies
+INDOFLOODS-gauge-646,Nagothane,Amba,West flowing rivers from Tapi of Tadri,Maharashtra,18.5192,73.1564,2016-05-01,2020-05-27,870,2458.56,2273.28,3.0,6.481,80,Permanent water bodies
+INDOFLOODS-gauge-1018,Mekhliganj,Brahmaputra/ Teesta,Ganga - Brahmaputra -Meghna/Barak,West Bengal,26.3325,88.8636,2016-07-18,2020-10-31,562,2039.59,1552.2,64.0,0.371,80,Permanent water bodies
+INDOFLOODS-gauge-391,Yadgir,Krishna/Bhima,Krishna,Karnataka,16.7375,77.1253,1965-06-01,2020-05-27,19383,708.46,521.37,354.2,10.024,20,Shrubland
+INDOFLOODS-gauge-635,Kopergaon,Godavari,Godavari,Maharashtra,19.8783,74.4819,2014-06-01,2020-05-27,1508,841.46,726.24,486.46,1.847,20,Shrubland
+INDOFLOODS-gauge-1013,Mathabhanga ,Brahmaputra/ Jaldhaka,Ganga - Brahmaputra -Meghna/Barak,West Bengal,26.3253,89.2356,2013-06-01,2020-10-31,1054,2071.22,1527.99,44.5,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-890,Ashramam,Pazhayar,West Flowing Rivers From Tadri to Kanyakumari,Tamil Nadu,8.16,77.4575,1999-09-21,2020-05-27,6888,1333.48,494.47,4.0,6.613,10,Tree cover
+INDOFLOODS-gauge-395,Sadalga (seasonal),Krishna/ Dudhganga,Krishna,Karnataka,16.5639,74.5275,1969-06-01,2020-05-27,13727,1162.39,982.17,529.0,2.279,80,Permanent water bodies
+INDOFLOODS-gauge-338,Deosugur,Krishna,Krishna,Karnataka,16.3822,77.3572,1965-06-01,2020-05-27,5428,697.93,503.38,325.5,2.019,80,Permanent water bodies
+INDOFLOODS-gauge-414,Karathodu,Kadalundi,West Flowing Rivers From Tadri to Kanyakumari,Kerala,11.0569,76.0394,1986-06-20,2020-05-27,11644,2050.38,1321.73,7.5,2.732,10,Tree cover
+INDOFLOODS-gauge-97,Kunturla,Machkund,Godavari,Andhra Pradesh,18.2,82.65,2018-01-01,2019-08-19,459,1436.63,1037.93,864.45,8.132,40,Cropland
+INDOFLOODS-gauge-1100,Katwa,Bhagirathi-II (WB)*,Ganga,West Bengal,23.65,88.14,2010-06-01,2020-10-31,1150,1349.05,964.99,10.0,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-836,Murappanadu,Tambraparni,East flowing rivers between Pennar Kanyakumari,Tamil Nadu,8.7144,77.835,1977-11-23,2020-05-27,15087,1171.17,380.14,14.5,5.812,10,Tree cover
+INDOFLOODS-gauge-407,Erinjipuzha,Payaswani,West Flowing Rivers From Tadri to Kanyakumari,Kerala,12.4792,75.1472,1985-06-25,2020-05-27,12471,3462.61,2750.68,9.4,10.43,80,Permanent water bodies
+INDOFLOODS-gauge-896,Thengumarahada,Cauvery/Bhavani/,Cauvery,Tamil Nadu,11.5728,76.9192,1979-06-01,2020-05-27,14883,943.45,464.63,341.0,0.562,80,Permanent water bodies
+INDOFLOODS-gauge-917,K. agraharam,Krishna,Krishna,Telangana,16.2592,77.8411,1981-06-01,2020-02-28,10070,720.18,514.67,271.5,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-925,Bhadrachalam,Godavari,Godavari,Telangana,17.6681,80.8772,2006-03-03,2020-05-27,1682,1184.11,877.33,33.0,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-833,Kukkalthurai,Bhavani,Cauvery,Tamil Nadu,11.49,76.83,2017-06-15,2020-05-27,656,952.79,472.11,1503.3,6.942,40,Cropland
+INDOFLOODS-gauge-926,Jewangi,Krishna/Bhima/ Kagna,Krishna,Telangana,17.2544,77.4628,1978-11-24,2019-08-20,8610,797.51,607.58,422.39,0.862,60,Bare / sparse vegetation
+INDOFLOODS-gauge-415,Kuniyil,Chaliyar,West Flowing Rivers From Tadri to Kanyakumari,Kerala,11.2394,76.0233,1979-01-04,2020-05-27,14356,2105.17,1401.01,3.0,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-684,Karad,Krishna,Krishna,Maharashtra,17.2944,74.1903,1965-06-01,2020-05-27,19776,1278.22,1121.47,552.5,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-430,Arangali,Periyar/Chalakudy,West Flowing Rivers From Tadri to Kanyakumari,Kerala,10.2814,76.3153,1978-04-27,2020-05-14,14981,2326.27,1394.88,1.0,1.583,80,Permanent water bodies
+INDOFLOODS-gauge-162,Silvassa,Damanganga,West flowing rivers from  Tapi to Tadri,Dadra and Nagar Haveli and Daman and Diu,20.2703,72.9869,2018-01-01,2019-08-20,422,2048.69,1949.13,19.5,2.911,50,Built-up
+INDOFLOODS-gauge-411,Ramamangalam,Muvattupuzha,West Flowing Rivers From Tadri to Kanyakumari,Kerala,9.845,76.4667,1978-04-25,2019-08-20,14970,2501.2,1428.67,0.5,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-1010,L.R.P. Crossing,sankosh,,West Bengal,26.46,89.86,2010-06-01,2020-10-31,1312,2029.39,1400.76,47.28,0.606,40,Cropland
+INDOFLOODS-gauge-376,Huvinhedigi,Krishna,Krishna,Karnataka,16.4911,76.9231,1976-02-01,2020-05-27,15993,654.39,469.9,345.0,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-885,Irrukkankudi,Vaippar,East flowing rivers between Pennar Kanyakumari,Tamil Nadu,9.3239,77.9903,1989-11-25,2020-05-24,2860,1105.03,368.23,46.98,2.729,20,Shrubland
+INDOFLOODS-gauge-1020,Mundeswari/Harinkhola,Bhagirathi/Damodar/ Mundeswari,Ganga - Brahmaputra -Meghna/Barak,West Bengal,22.8381,87.9031,2010-06-01,2011-10-11,266,1486.14,1075.51,4.0,13.126,80,Permanent water bodies
+INDOFLOODS-gauge-175,Panam dam,Mahi/Panam,Mahi,Gujarat,23.0542,73.7167,2018-01-01,2020-05-27,498,872.2,832.72,122.56,5.206,50,Built-up
+INDOFLOODS-gauge-814,Banas at abu road,Banas,West flowing rivers of Kutchh and Saurashtra including Luni,Rajasthan,24.4939,72.7917,1980-06-23,2020-05-27,8144,651.24,620.63,255.86,4.057,20,Shrubland
+INDOFLOODS-gauge-898,Gummanur,Ponnaiyar,East flowing rivers between Pennar Kanyakumari,Tamil Nadu,12.555,78.1386,1978-09-01,2020-05-27,13753,898.03,419.77,492.17,7.418,40,Cropland
+INDOFLOODS-gauge-243,Kadana dam,Mahi,Mahi,Gujarat,23.3064,73.8261,2018-01-01,2020-05-27,716,806.57,768.3,119.35,13.719,50,Built-up
+INDOFLOODS-gauge-665,Wankhed,Tapi,Tapi,Maharashtra,20.99,76.73,2018-01-01,2019-08-20,418,931.25,817.2,251.96,1.919,80,Permanent water bodies
+INDOFLOODS-gauge-544,Mandla,Narmada,Narmada,Madhya Pradesh,22.5992,80.3639,2018-01-01,2020-05-27,638,1338.5,1178.33,432.5,2.658,80,Permanent water bodies
+INDOFLOODS-gauge-786,Mahi dam,Mahi,Mahi,Rajasthan,23.6275,74.5453,2018-01-01,2020-05-27,716,815.61,764.77,279.0,1.524,50,Built-up
+INDOFLOODS-gauge-944,Khowai,Meghna/,Ganga - Brahmaputra - Meghna/Barak,Tripura,24.0789,91.5919,2018-01-01,2020-05-27,450,2474.02,1523.44,19.5,3.716,60,Bare / sparse vegetation
+INDOFLOODS-gauge-422,Nellipalli,Kallada,West flowing rivers from Tadri to Kanyakumari,Kerala,9.03,76.92,2019-06-01,2020-05-27,136,2046.42,985.65,60.62,12.159,10,Tree cover
+INDOFLOODS-gauge-1084,Hanskhali,Bhagirathi/Churni,Ganga - Brahmaputra -Meghna/Barak,West Bengal,23.3553,88.6061,2010-06-01,2020-10-31,1299,1475.65,1036.03,3.5,8.765,10,Tree cover
+INDOFLOODS-gauge-406,Kottathara,Bhavani,Cauvery,Kerala,11.13,76.68,2017-06-15,2020-05-27,782,1309.37,731.81,508.71,3.006,30,Grassland
+INDOFLOODS-gauge-421,Palakadavu,Karamana,West flowing rivers from Tadri to Kanyakumari,Kerala,10.43,76.24,2019-07-01,2020-04-30,57,2280.61,1406.72,6.35,0.394,10,Tree cover
+INDOFLOODS-gauge-596,Niivali,Bav,West flowing rivers from Tapi of Tadri,Maharashtra,17.0692,73.45,2018-01-01,2020-05-27,607,2138.2,1929.51,15.5,22.199,10,Tree cover
+INDOFLOODS-gauge-844,Nallamaranpatty,Cauvery/,Cauvery,Tamil Nadu,10.8808,77.9847,1977-12-01,2020-05-27,7351,772.57,275.74,135.46,8.692,10,Tree cover
+INDOFLOODS-gauge-645,Nasik,Godavari,Godavari,Maharashtra,20.0019,73.8033,2018-01-01,2020-05-07,585,1632.81,1513.13,557.01,5.93,50,Built-up
+INDOFLOODS-gauge-446,Pudur,Bharathapuzha/ Kannadipuzha,West Flowing Rivers From Tadri to Kanyakumari,Kerala,10.78,76.575,1985-09-02,2020-05-27,12228,1705.15,997.5,67.31,15.305,40,Cropland
+INDOFLOODS-gauge-943,Eturunagaram,Godavari,Godavari,Telangana,18.6203,79.8042,2018-01-01,2020-05-27,663,1075.12,894.37,122.93,2.293,80,Permanent water bodies
+INDOFLOODS-gauge-585,Ozerkheda,Damanganga/ Wagh,West flowing rivers from  Tapi to Tadri,Maharashtra,20.1006,73.2706,2019-02-05,2020-01-31,327,2175.92,2060.83,81.5,0.955,80,Permanent water bodies
+INDOFLOODS-gauge-617,Hathnur,Tapi,Tapi,Maharashtra,21.0719,75.9461,2018-01-01,2019-08-20,407,868.63,767.85,209.0,6.081,80,Permanent water bodies
+INDOFLOODS-gauge-922,Dummugudem,Godavari,Godavari,Telangana,17.8372,80.8861,2018-01-01,2020-05-27,549,1216.48,919.17,46.88,3.507,60,Bare / sparse vegetation
+INDOFLOODS-gauge-1042,Mansai/Mathabhanga ,Brahmaputra/ Jaldhaka,Ganga - Brahmaputra -Meghna/Barak,West Bengal,26.3253,89.2356,2010-06-01,2011-10-11,263,2071.22,1527.99,44.5,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-31,Kunavaram,Godavari,Godavari,Andhra Pradesh,17.5731,81.25,2018-01-01,2020-05-27,569,1231.34,867.86,22.0,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-648,Pen,Bhogeswari,West flowing rivers from Tapi of Tadri,Maharashtra,18.7367,73.1108,2016-05-01,2020-05-25,922,2393.56,2223.38,15.74,7.811,10,Tree cover
+INDOFLOODS-gauge-367,Bhadra dam,Krishna,Krishna,Karnataka,13.7,75.64,2018-01-01,2020-05-27,695,2268.65,1844.13,629.05,11.561,10,Tree cover
+INDOFLOODS-gauge-913,Srisailam dam,Krishna,Krishna,Telangana,16.0869,78.8967,2019-02-01,2020-04-22,375,755.39,512.28,252.46,45.673,50,Built-up
+INDOFLOODS-gauge-426,Manikal,Manimala,West flowing rivers from Tadri to Kanyakumari,Kerala,9.53,76.91,2019-07-01,2020-05-27,89,2223.16,1156.96,101.09,7.125,10,Tree cover
+INDOFLOODS-gauge-404,Chakkalakuth,Kudhirapuzha,West flowing rivers from Tadri to Kanyakumari,Kerala,11.26,76.24,2019-06-01,2020-05-27,97,1983.83,1303.69,39.39,4.947,10,Tree cover
+INDOFLOODS-gauge-445,Pallippady,Kothamangalam,West flowing rivers from Tadri to Kanyakumari,Kerala,10.04,76.62,2019-07-01,2020-05-27,89,2159.32,1220.34,30.27,8.895,10,Tree cover
+INDOFLOODS-gauge-434,Madamon,Pamba,West flowing rivers from Tapi to Tadri,Kerala,9.36,76.84,2019-06-01,2020-05-27,136,2223.55,1155.0,56.51,6.1,10,Tree cover
+INDOFLOODS-gauge-19,Dowlaiswaram(state gov. site),Godavari,Godavari,Andhra Pradesh,16.9383,81.7825,2018-01-01,2020-05-27,690,1174.07,756.7,16.03,8.306,80,Permanent water bodies
+INDOFLOODS-gauge-485,Indirasagar dam,Narmada,Narmada,Madhya Pradesh,22.28,76.47,2018-07-01,2020-05-27,97,1071.63,981.35,273.18,3.13,10,Tree cover
+INDOFLOODS-gauge-180,Surat,Tapi,Tapi,Gujarat,21.2,72.82,2018-07-01,2020-04-23,104,1408.58,1353.31,21.26,6.953,50,Built-up
+INDOFLOODS-gauge-602,Mahad,Savitri,West flowing rivers from Tapi of Tadri,Maharashtra,18.0922,73.4603,2018-01-01,2020-05-27,520,2085.89,1893.95,5.41,3.323,60,Bare / sparse vegetation
+INDOFLOODS-gauge-705,Rengali dam u/s,Brahmni,Brahmani and Baitarni,Odisha,21.29,85.03,2018-07-01,2019-08-20,103,1479.96,1174.73,120.5,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-668,Badlapur,Ulhas,West flowing rivers from Tapi of Tadri,Maharashtra,19.1622,73.2544,2013-06-01,2020-05-27,1191,2359.52,2207.94,10.52,1.755,80,Permanent water bodies
+INDOFLOODS-gauge-656,Nandre,Yerala,Krishna,Maharashtra,16.95,74.53,2018-01-01,2020-05-27,549,994.01,844.37,536.5,7.649,10,Tree cover
+INDOFLOODS-gauge-345,Kokangaon,Krishna/ Bhima/Borinala,Krishna,Karnataka,17.2864,75.6372,1979-07-25,2019-08-20,4038,587.76,430.71,455.28,2.838,40,Cropland
+INDOFLOODS-gauge-329,Deongaon bridge,Krishna/Bhima,Krishna,Karnataka,17.1703,76.3283,2018-01-01,2020-05-27,717,658.63,485.45,395.56,1.95,80,Permanent water bodies
+INDOFLOODS-gauge-399,Peruvampadam,Chaliyar,West flowing rivers from Tapi to Tadri,Kerala,11.32,76.2,2019-06-01,2020-05-27,96,1956.2,1294.66,49.67,6.467,10,Tree cover
+INDOFLOODS-gauge-694,Akhuapada,Baitarni, Brahmni - Baitarni,Odisha,20.9156,86.2747,2018-01-01,2020-05-27,483,1623.77,1177.78,15.0,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-889,Elunuthimangalam,Cauvery/Noyyal,Cauvery,Tamil Nadu,11.0317,77.8875,1998-08-07,2020-05-27,6256,761.94,273.91,133.27,0.988,10,Tree cover
+INDOFLOODS-gauge-734,Naraj,Mahanadi,Mahanadi,Odisha,20.475,85.775,2018-01-01,2020-05-27,504,1578.47,1181.26,18.0,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-1074,Englishbazar ,Padma/Mahananda,Ganga - Brahmaputra -Meghna/Barak,West Bengal,24.0031,88.1375,2010-06-17,2020-10-31,1098,1285.76,913.28,14.0,0.631,80,Permanent water bodies
+INDOFLOODS-gauge-441,Perumannu,Valapatnam,West Flowing Rivers From Tadri to Kanyakumari,Kerala,11.9814,75.5875,1985-06-26,2020-05-27,12458,2889.2,2172.44,11.0,0.0,80,Permanent water bodies
+INDOFLOODS-gauge-1012,L.R.P. Crossing,raidak-ii,,West Bengal,26.47,89.79,2010-06-01,2020-10-31,1167,2024.12,1406.86,53.69,3.047,10,Tree cover
+INDOFLOODS-gauge-294,Nanipalson,Damanganga,West flowing rivers from  Tapi to Tadri,Gujarat,20.2028,73.2811,2019-02-05,2020-05-27,412,2064.85,1954.97,95.0,7.203,80,Permanent water bodies
+INDOFLOODS-gauge-832,Alandurai,Noyyal,Cauvery,Tamil Nadu,10.95,76.79,2017-06-01,2020-05-27,689,1180.14,610.21,463.23,7.312,10,Tree cover
+INDOFLOODS-gauge-626,Ujani dam,Krishna,Krishna,Maharashtra,18.07,75.12,2018-11-01,2019-08-20,242,585.93,447.6,497.54,1.306,10,Tree cover
+INDOFLOODS-gauge-877,Mettur dam,Cauvery,Cauvery,Tamil Nadu,11.8,77.8,2017-12-06,2020-05-27,756,802.51,333.87,210.31,0.477,10,Tree cover

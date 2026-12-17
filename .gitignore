@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.streamlit/secrets.toml
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Exclude unused exploratory shapefile & large upstream GeoNames archive (auto-downloaded if --refresh-env is used)
+data/raw/ifi_shp/
+data/raw/gis/geonames_IN.zip

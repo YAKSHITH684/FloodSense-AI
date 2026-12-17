@@ -1,0 +1,4 @@
+risk_category,count,share_pct,mean_predicted_score,observed_flood_rate,median_flooded_area_pct
+Low,267,37.24,0.1274,0.2397,0.556
+Moderate,132,18.41,0.4922,0.5379,1.143
+High,318,44.35,0.8871,0.805,3.308

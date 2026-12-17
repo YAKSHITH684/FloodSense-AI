@@ -1,0 +1,1027 @@
+{
+  "validation_strategy": "5-fold StratifiedGroupKFold grouped by State/UT (zero state-level leakage)",
+  "holdout_test_states": [
+    "Chand\u012bgarh",
+    "Lad\u0101kh",
+    "Manipur",
+    "Puducherry",
+    "R\u0101jasth\u0101n",
+    "Sikkim",
+    "Tripura",
+    "Uttar Pradesh",
+    "Uttar\u0101khand"
+  ],
+  "holdout_train_size": 564,
+  "holdout_test_size": 153,
+  "models": {
+    "logistic_regression": {
+      "holdout_train": {
+        "accuracy": 0.7004,
+        "precision": 0.7192,
+        "recall": 0.7071,
+        "f1_score": 0.7131,
+        "roc_auc": 0.7861,
+        "brier_score": 0.1891,
+        "confusion_matrix": [
+          [
+            185,
+            82
+          ],
+          [
+            87,
+            210
+          ]
+        ],
+        "n_samples": 564,
+        "positive_rate": 0.5266
+      },
+      "holdout_test": {
+        "accuracy": 0.8235,
+        "precision": 0.819,
+        "recall": 0.9149,
+        "f1_score": 0.8643,
+        "roc_auc": 0.8287,
+        "brier_score": 0.1703,
+        "confusion_matrix": [
+          [
+            40,
+            19
+          ],
+          [
+            8,
+            86
+          ]
+        ],
+        "n_samples": 153,
+        "positive_rate": 0.6144
+      },
+      "spatial_cv_oof": {
+        "accuracy": 0.6974,
+        "precision": 0.7219,
+        "recall": 0.7238,
+        "f1_score": 0.7229,
+        "roc_auc": 0.7533,
+        "brier_score": 0.2079,
+        "confusion_matrix": [
+          [
+            217,
+            109
+          ],
+          [
+            108,
+            283
+          ]
+        ],
+        "n_samples": 717,
+        "positive_rate": 0.5453
+      },
+      "spatial_cv_fold_means": {
+        "accuracy": 0.6944,
+        "precision": 0.7515,
+        "recall": 0.7127,
+        "f1_score": 0.711,
+        "roc_auc": 0.7703,
+        "brier_score": 0.2084
+      },
+      "calibration": {
+        "mean_predicted_prob": [
+          0.0575,
+          0.1858,
+          0.3398,
+          0.4802,
+          0.5873,
+          0.6556,
+          0.7599,
+          0.8828
+        ],
+        "fraction_of_positives": [
+          0.2667,
+          0.3,
+          0.3708,
+          0.4778,
+          0.573,
+          0.7,
+          0.7865,
+          0.8889
+        ]
+      },
+      "feature_importance": [
+        {
+          "feature": "elevation_m",
+          "importance": 1.11328
+        },
+        {
+          "feature": "land_cover: Moss and lichen",
+          "importance": 0.88327
+        },
+        {
+          "feature": "land_cover: Unknown",
+          "importance": 0.83268
+        },
+        {
+          "feature": "latitude",
+          "importance": 0.61317
+        },
+        {
+          "feature": "land_cover: Herbaceous wetland",
+          "importance": 0.60813
+        },
+        {
+          "feature": "land_cover: Built-up",
+          "importance": 0.58138
+        },
+        {
+          "feature": "land_cover: Grassland",
+          "importance": 0.48584
+        },
+        {
+          "feature": "land_cover: Permanent water bodies",
+          "importance": 0.43948
+        },
+        {
+          "feature": "longitude",
+          "importance": 0.43779
+        },
+        {
+          "feature": "land_cover: Shrubland",
+          "importance": 0.39548
+        },
+        {
+          "feature": "river_distance_km",
+          "importance": 0.34955
+        },
+        {
+          "feature": "rainfall_mm",
+          "importance": 0.3183
+        },
+        {
+          "feature": "land_cover: Tree cover",
+          "importance": 0.1791
+        },
+        {
+          "feature": "slope_deg",
+          "importance": 0.10567
+        },
+        {
+          "feature": "land_cover: Bare / sparse vegetation",
+          "importance": 0.09561
+        },
+        {
+          "feature": "land_cover: Cropland",
+          "importance": 0.05698
+        },
+        {
+          "feature": "land_cover: Snow and ice",
+          "importance": 0.00045
+        }
+      ]
+    },
+    "decision_tree": {
+      "holdout_train": {
+        "accuracy": 0.8848,
+        "precision": 0.9265,
+        "recall": 0.8485,
+        "f1_score": 0.8858,
+        "roc_auc": 0.9644,
+        "brier_score": 0.0756,
+        "confusion_matrix": [
+          [
+            247,
+            20
+          ],
+          [
+            45,
+            252
+          ]
+        ],
+        "n_samples": 564,
+        "positive_rate": 0.5266
+      },
+      "holdout_test": {
+        "accuracy": 0.7712,
+        "precision": 0.7565,
+        "recall": 0.9255,
+        "f1_score": 0.8325,
+        "roc_auc": 0.7785,
+        "brier_score": 0.2024,
+        "confusion_matrix": [
+          [
+            31,
+            28
+          ],
+          [
+            7,
+            87
+          ]
+        ],
+        "n_samples": 153,
+        "positive_rate": 0.6144
+      },
+      "spatial_cv_oof": {
+        "accuracy": 0.7183,
+        "precision": 0.7455,
+        "recall": 0.734,
+        "f1_score": 0.7397,
+        "roc_auc": 0.7528,
+        "brier_score": 0.2396,
+        "confusion_matrix": [
+          [
+            228,
+            98
+          ],
+          [
+            104,
+            287
+          ]
+        ],
+        "n_samples": 717,
+        "positive_rate": 0.5453
+      },
+      "spatial_cv_fold_means": {
+        "accuracy": 0.7187,
+        "precision": 0.7521,
+        "recall": 0.7265,
+        "f1_score": 0.732,
+        "roc_auc": 0.7491,
+        "brier_score": 0.2388
+      },
+      "calibration": {
+        "mean_predicted_prob": [
+          0.0,
+          0.1511,
+          0.4898,
+          0.9863
+        ],
+        "fraction_of_positives": [
+          0.2604,
+          0.3377,
+          0.433,
+          0.7778
+        ]
+      },
+      "feature_importance": [
+        {
+          "feature": "elevation_m",
+          "importance": 0.43394
+        },
+        {
+          "feature": "latitude",
+          "importance": 0.19949
+        },
+        {
+          "feature": "longitude",
+          "importance": 0.13198
+        },
+        {
+          "feature": "river_distance_km",
+          "importance": 0.1176
+        },
+        {
+          "feature": "rainfall_mm",
+          "importance": 0.07049
+        },
+        {
+          "feature": "slope_deg",
+          "importance": 0.04306
+        },
+        {
+          "feature": "land_cover: Tree cover",
+          "importance": 0.00343
+        },
+        {
+          "feature": "land_cover: Cropland",
+          "importance": 0.0
+        },
+        {
+          "feature": "land_cover: Bare / sparse vegetation",
+          "importance": 0.0
+        },
+        {
+          "feature": "land_cover: Built-up",
+          "importance": 0.0
+        },
+        {
+          "feature": "land_cover: Grassland",
+          "importance": 0.0
+        },
+        {
+          "feature": "land_cover: Herbaceous wetland",
+          "importance": 0.0
+        },
+        {
+          "feature": "land_cover: Moss and lichen",
+          "importance": 0.0
+        },
+        {
+          "feature": "land_cover: Permanent water bodies",
+          "importance": 0.0
+        },
+        {
+          "feature": "land_cover: Shrubland",
+          "importance": 0.0
+        },
+        {
+          "feature": "land_cover: Snow and ice",
+          "importance": 0.0
+        },
+        {
+          "feature": "land_cover: Unknown",
+          "importance": 0.0
+        }
+      ]
+    },
+    "random_forest": {
+      "holdout_train": {
+        "accuracy": 0.922,
+        "precision": 0.9567,
+        "recall": 0.8923,
+        "f1_score": 0.9233,
+        "roc_auc": 0.9846,
+        "brier_score": 0.0766,
+        "confusion_matrix": [
+          [
+            255,
+            12
+          ],
+          [
+            32,
+            265
+          ]
+        ],
+        "n_samples": 564,
+        "positive_rate": 0.5266
+      },
+      "holdout_test": {
+        "accuracy": 0.8235,
+        "precision": 0.8018,
+        "recall": 0.9468,
+        "f1_score": 0.8683,
+        "roc_auc": 0.8401,
+        "brier_score": 0.1587,
+        "confusion_matrix": [
+          [
+            37,
+            22
+          ],
+          [
+            5,
+            89
+          ]
+        ],
+        "n_samples": 153,
+        "positive_rate": 0.6144
+      },
+      "spatial_cv_oof": {
+        "accuracy": 0.7336,
+        "precision": 0.7762,
+        "recall": 0.7187,
+        "f1_score": 0.7463,
+        "roc_auc": 0.8118,
+        "brier_score": 0.1776,
+        "confusion_matrix": [
+          [
+            245,
+            81
+          ],
+          [
+            110,
+            281
+          ]
+        ],
+        "n_samples": 717,
+        "positive_rate": 0.5453
+      },
+      "spatial_cv_fold_means": {
+        "accuracy": 0.7346,
+        "precision": 0.7842,
+        "recall": 0.7065,
+        "f1_score": 0.7366,
+        "roc_auc": 0.8095,
+        "brier_score": 0.1767
+      },
+      "calibration": {
+        "mean_predicted_prob": [
+          0.1449,
+          0.2527,
+          0.3692,
+          0.4607,
+          0.5594,
+          0.6722,
+          0.7765,
+          0.8951
+        ],
+        "fraction_of_positives": [
+          0.1556,
+          0.2333,
+          0.3483,
+          0.5111,
+          0.6067,
+          0.7778,
+          0.7528,
+          0.9778
+        ]
+      },
+      "feature_importance": [
+        {
+          "feature": "elevation_m",
+          "importance": 0.29297
+        },
+        {
+          "feature": "latitude",
+          "importance": 0.17578
+        },
+        {
+          "feature": "longitude",
+          "importance": 0.13554
+        },
+        {
+          "feature": "river_distance_km",
+          "importance": 0.12715
+        },
+        {
+          "feature": "slope_deg",
+          "importance": 0.11753
+        },
+        {
+          "feature": "rainfall_mm",
+          "importance": 0.11708
+        },
+        {
+          "feature": "land_cover: Cropland",
+          "importance": 0.01179
+        },
+        {
+          "feature": "land_cover: Tree cover",
+          "importance": 0.01006
+        },
+        {
+          "feature": "land_cover: Grassland",
+          "importance": 0.0056
+        },
+        {
+          "feature": "land_cover: Shrubland",
+          "importance": 0.00295
+        },
+        {
+          "feature": "land_cover: Built-up",
+          "importance": 0.00256
+        },
+        {
+          "feature": "land_cover: Bare / sparse vegetation",
+          "importance": 0.00058
+        },
+        {
+          "feature": "land_cover: Permanent water bodies",
+          "importance": 0.00035
+        },
+        {
+          "feature": "land_cover: Moss and lichen",
+          "importance": 4e-05
+        },
+        {
+          "feature": "land_cover: Herbaceous wetland",
+          "importance": 0.0
+        },
+        {
+          "feature": "land_cover: Snow and ice",
+          "importance": 0.0
+        },
+        {
+          "feature": "land_cover: Unknown",
+          "importance": 0.0
+        }
+      ]
+    },
+    "xgboost": {
+      "holdout_train": {
+        "accuracy": 0.9805,
+        "precision": 0.9897,
+        "recall": 0.9731,
+        "f1_score": 0.9813,
+        "roc_auc": 0.9991,
+        "brier_score": 0.0296,
+        "confusion_matrix": [
+          [
+            264,
+            3
+          ],
+          [
+            8,
+            289
+          ]
+        ],
+        "n_samples": 564,
+        "positive_rate": 0.5266
+      },
+      "holdout_test": {
+        "accuracy": 0.817,
+        "precision": 0.8056,
+        "recall": 0.9255,
+        "f1_score": 0.8614,
+        "roc_auc": 0.8379,
+        "brier_score": 0.1483,
+        "confusion_matrix": [
+          [
+            38,
+            21
+          ],
+          [
+            7,
+            87
+          ]
+        ],
+        "n_samples": 153,
+        "positive_rate": 0.6144
+      },
+      "spatial_cv_oof": {
+        "accuracy": 0.7392,
+        "precision": 0.7656,
+        "recall": 0.7519,
+        "f1_score": 0.7587,
+        "roc_auc": 0.8118,
+        "brier_score": 0.1837,
+        "confusion_matrix": [
+          [
+            236,
+            90
+          ],
+          [
+            97,
+            294
+          ]
+        ],
+        "n_samples": 717,
+        "positive_rate": 0.5453
+      },
+      "spatial_cv_fold_means": {
+        "accuracy": 0.7397,
+        "precision": 0.77,
+        "recall": 0.7442,
+        "f1_score": 0.75,
+        "roc_auc": 0.8111,
+        "brier_score": 0.1827
+      },
+      "calibration": {
+        "mean_predicted_prob": [
+          0.0338,
+          0.1075,
+          0.2467,
+          0.4431,
+          0.6612,
+          0.8338,
+          0.9422,
+          0.9863
+        ],
+        "fraction_of_positives": [
+          0.1667,
+          0.2222,
+          0.3371,
+          0.5,
+          0.5955,
+          0.7889,
+          0.8315,
+          0.9222
+        ]
+      },
+      "feature_importance": [
+        {
+          "feature": "elevation_m",
+          "importance": 0.19261
+        },
+        {
+          "feature": "latitude",
+          "importance": 0.11742
+        },
+        {
+          "feature": "land_cover: Tree cover",
+          "importance": 0.10985
+        },
+        {
+          "feature": "land_cover: Built-up",
+          "importance": 0.09944
+        },
+        {
+          "feature": "rainfall_mm",
+          "importance": 0.09908
+        },
+        {
+          "feature": "longitude",
+          "importance": 0.09656
+        },
+        {
+          "feature": "river_distance_km",
+          "importance": 0.09135
+        },
+        {
+          "feature": "slope_deg",
+          "importance": 0.07759
+        },
+        {
+          "feature": "land_cover: Grassland",
+          "importance": 0.06247
+        },
+        {
+          "feature": "land_cover: Cropland",
+          "importance": 0.05361
+        },
+        {
+          "feature": "land_cover: Bare / sparse vegetation",
+          "importance": 0.0
+        },
+        {
+          "feature": "land_cover: Herbaceous wetland",
+          "importance": 0.0
+        },
+        {
+          "feature": "land_cover: Moss and lichen",
+          "importance": 0.0
+        },
+        {
+          "feature": "land_cover: Permanent water bodies",
+          "importance": 0.0
+        },
+        {
+          "feature": "land_cover: Shrubland",
+          "importance": 0.0
+        },
+        {
+          "feature": "land_cover: Snow and ice",
+          "importance": 0.0
+        },
+        {
+          "feature": "land_cover: Unknown",
+          "importance": 0.0
+        }
+      ]
+    },
+    "svm": {
+      "holdout_train": {
+        "accuracy": 0.805,
+        "precision": 0.8046,
+        "recall": 0.8316,
+        "f1_score": 0.8179,
+        "roc_auc": 0.8874,
+        "brier_score": 0.1597,
+        "confusion_matrix": [
+          [
+            207,
+            60
+          ],
+          [
+            50,
+            247
+          ]
+        ],
+        "n_samples": 564,
+        "positive_rate": 0.5266
+      },
+      "holdout_test": {
+        "accuracy": 0.7451,
+        "precision": 0.7391,
+        "recall": 0.9043,
+        "f1_score": 0.8134,
+        "roc_auc": 0.8318,
+        "brier_score": 0.1826,
+        "confusion_matrix": [
+          [
+            29,
+            30
+          ],
+          [
+            9,
+            85
+          ]
+        ],
+        "n_samples": 153,
+        "positive_rate": 0.6144
+      },
+      "spatial_cv_oof": {
+        "accuracy": 0.7197,
+        "precision": 0.7375,
+        "recall": 0.7545,
+        "f1_score": 0.7459,
+        "roc_auc": 0.8032,
+        "brier_score": 0.1816,
+        "confusion_matrix": [
+          [
+            221,
+            105
+          ],
+          [
+            96,
+            295
+          ]
+        ],
+        "n_samples": 717,
+        "positive_rate": 0.5453
+      },
+      "spatial_cv_fold_means": {
+        "accuracy": 0.7183,
+        "precision": 0.7631,
+        "recall": 0.7409,
+        "f1_score": 0.7346,
+        "roc_auc": 0.8191,
+        "brier_score": 0.1811
+      },
+      "calibration": {
+        "mean_predicted_prob": [
+          0.1942,
+          0.3104,
+          0.4079,
+          0.4977,
+          0.6013,
+          0.7019,
+          0.775,
+          0.8588
+        ],
+        "fraction_of_positives": [
+          0.0889,
+          0.3778,
+          0.3596,
+          0.4778,
+          0.5281,
+          0.8222,
+          0.764,
+          0.9444
+        ]
+      },
+      "feature_importance": [
+        {
+          "feature": "elevation_m",
+          "importance": 0.12532
+        },
+        {
+          "feature": "latitude",
+          "importance": 0.05951
+        },
+        {
+          "feature": "rainfall_mm",
+          "importance": 0.05489
+        },
+        {
+          "feature": "longitude",
+          "importance": 0.04704
+        },
+        {
+          "feature": "river_distance_km",
+          "importance": 0.03887
+        },
+        {
+          "feature": "slope_deg",
+          "importance": 0.02956
+        },
+        {
+          "feature": "land_cover",
+          "importance": 0.01797
+        }
+      ]
+    },
+    "knn": {
+      "holdout_train": {
+        "accuracy": 0.8121,
+        "precision": 0.8448,
+        "recall": 0.7879,
+        "f1_score": 0.8153,
+        "roc_auc": 0.8881,
+        "brier_score": 0.1344,
+        "confusion_matrix": [
+          [
+            224,
+            43
+          ],
+          [
+            63,
+            234
+          ]
+        ],
+        "n_samples": 564,
+        "positive_rate": 0.5266
+      },
+      "holdout_test": {
+        "accuracy": 0.6405,
+        "precision": 0.6893,
+        "recall": 0.7553,
+        "f1_score": 0.7208,
+        "roc_auc": 0.6474,
+        "brier_score": 0.2346,
+        "confusion_matrix": [
+          [
+            27,
+            32
+          ],
+          [
+            23,
+            71
+          ]
+        ],
+        "n_samples": 153,
+        "positive_rate": 0.6144
+      },
+      "spatial_cv_oof": {
+        "accuracy": 0.6946,
+        "precision": 0.7324,
+        "recall": 0.6931,
+        "f1_score": 0.7122,
+        "roc_auc": 0.7535,
+        "brier_score": 0.2072,
+        "confusion_matrix": [
+          [
+            227,
+            99
+          ],
+          [
+            120,
+            271
+          ]
+        ],
+        "n_samples": 717,
+        "positive_rate": 0.5453
+      },
+      "spatial_cv_fold_means": {
+        "accuracy": 0.6966,
+        "precision": 0.752,
+        "recall": 0.6892,
+        "f1_score": 0.71,
+        "roc_auc": 0.7494,
+        "brier_score": 0.2056
+      },
+      "calibration": {
+        "mean_predicted_prob": [
+          0.0912,
+          0.2857,
+          0.4286,
+          0.5714,
+          0.7143,
+          0.939
+        ],
+        "fraction_of_positives": [
+          0.2385,
+          0.3548,
+          0.4516,
+          0.602,
+          0.6809,
+          0.8315
+        ]
+      },
+      "feature_importance": [
+        {
+          "feature": "longitude",
+          "importance": 0.08208
+        },
+        {
+          "feature": "latitude",
+          "importance": 0.07353
+        },
+        {
+          "feature": "rainfall_mm",
+          "importance": 0.07029
+        },
+        {
+          "feature": "elevation_m",
+          "importance": 0.0671
+        },
+        {
+          "feature": "river_distance_km",
+          "importance": 0.05725
+        },
+        {
+          "feature": "slope_deg",
+          "importance": 0.04532
+        },
+        {
+          "feature": "land_cover",
+          "importance": 0.02426
+        }
+      ]
+    }
+  },
+  "ablation_env_only_rf_oof": {
+    "accuracy": 0.7071,
+    "precision": 0.7388,
+    "recall": 0.7161,
+    "f1_score": 0.7273,
+    "roc_auc": 0.7828,
+    "brier_score": 0.1899,
+    "confusion_matrix": [
+      [
+        227,
+        99
+      ],
+      [
+        111,
+        280
+      ]
+    ],
+    "n_samples": 717,
+    "positive_rate": 0.5453
+  },
+  "primary_model": "xgboost",
+  "shap_model": "xgboost",
+  "shap_global_importance": [
+    {
+      "feature": "elevation_m",
+      "mean_abs_shap": 1.32833
+    },
+    {
+      "feature": "river_distance_km",
+      "mean_abs_shap": 0.75141
+    },
+    {
+      "feature": "latitude",
+      "mean_abs_shap": 0.74002
+    },
+    {
+      "feature": "rainfall_mm",
+      "mean_abs_shap": 0.58448
+    },
+    {
+      "feature": "longitude",
+      "mean_abs_shap": 0.40527
+    },
+    {
+      "feature": "slope_deg",
+      "mean_abs_shap": 0.3143
+    },
+    {
+      "feature": "land_cover: Cropland",
+      "mean_abs_shap": 0.04557
+    },
+    {
+      "feature": "land_cover: Built-up",
+      "mean_abs_shap": 0.03216
+    },
+    {
+      "feature": "land_cover: Tree cover",
+      "mean_abs_shap": 0.0274
+    },
+    {
+      "feature": "land_cover: Grassland",
+      "mean_abs_shap": 0.01936
+    },
+    {
+      "feature": "land_cover: Bare / sparse vegetation",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "land_cover: Herbaceous wetland",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "land_cover: Moss and lichen",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "land_cover: Permanent water bodies",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "land_cover: Shrubland",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "land_cover: Snow and ice",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "land_cover: Unknown",
+      "mean_abs_shap": 0.0
+    }
+  ],
+  "threshold_evaluation": [
+    {
+      "risk_category": "Low",
+      "count": 267,
+      "share_pct": 37.24,
+      "mean_predicted_score": 0.1274,
+      "observed_flood_rate": 0.2397,
+      "median_flooded_area_pct": 0.556
+    },
+    {
+      "risk_category": "Moderate",
+      "count": 132,
+      "share_pct": 18.41,
+      "mean_predicted_score": 0.4922,
+      "observed_flood_rate": 0.5379,
+      "median_flooded_area_pct": 1.143
+    },
+    {
+      "risk_category": "High",
+      "count": 318,
+      "share_pct": 44.35,
+      "mean_predicted_score": 0.8871,
+      "observed_flood_rate": 0.805,
+      "median_flooded_area_pct": 3.308
+    }
+  ],
+  "indofloods_external_validation": {
+    "n_cwc_gauges": 155,
+    "mean_susceptibility_score": 0.5143,
+    "pct_moderate_or_high": 60.0,
+    "pct_high": 45.81,
+    "risk_counts": {
+      "High": 71,
+      "Low": 62,
+      "Moderate": 22
+    }
+  }
+}

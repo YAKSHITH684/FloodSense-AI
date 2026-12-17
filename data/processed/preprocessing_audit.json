@@ -1,0 +1,28 @@
+{
+  "total_geo_districts": 735,
+  "total_ifi_districts": 746,
+  "raw_matched_rows": 717,
+  "after_dedup_and_bounds_rows": 717,
+  "duplicates_or_invalid_removed": 0,
+  "missing_before_imputation": {
+    "elevation_m": 0,
+    "slope_deg": 0,
+    "rainfall_mm": 0,
+    "river_distance_km": 0,
+    "land_cover": 0
+  },
+  "missing_after_imputation": {
+    "elevation_m": 0,
+    "slope_deg": 0,
+    "rainfall_mm": 0,
+    "river_distance_km": 0,
+    "land_cover": 0
+  },
+  "flood_label_counts": {
+    "1": 391,
+    "0": 326
+  },
+  "flood_area_threshold_pct": 1.0,
+  "indofloods_open_gauges": 155,
+  "indofloods_restricted_excluded": 59
+}
