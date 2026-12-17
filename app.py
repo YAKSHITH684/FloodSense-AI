@@ -583,9 +583,29 @@ def main() -> None:
         df_filtered = df_filtered[df_filtered["state_name"].isin(selected_states)].copy()
 
     st.sidebar.markdown("---")
-    st.sidebar.info(
-        "**Educational Notice:** Susceptibility scores represent relative spatial likelihood learned from "
-        "historical flood inventories—not real-time flood forecasts or operational warnings."
+    sidebar_art = ASSETS_DIR / "gis_pipeline_art.png"
+    if sidebar_art.exists():
+        st.sidebar.image(str(sidebar_art), width="stretch")
+    st.sidebar.markdown(
+        """
+        <div style="
+            background: linear-gradient(135deg, #FFFFFF 0%, #F0F9FF 100%);
+            border: 1px solid #CBD5E1;
+            border-left: 4px solid #0284C7;
+            border-radius: 10px;
+            padding: 0.8rem 0.95rem;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+            margin-top: 0.35rem;
+        ">
+            <div style="font-size:0.86rem;font-style:italic;color:#1E293B;line-height:1.45;">
+                “Everything happens somewhere—when we map terrain, rivers, and rainfall together, data becomes foresight.”
+            </div>
+            <div style="font-size:0.75rem;font-weight:700;color:#0284C7;margin-top:0.4rem;letter-spacing:0.03em;">
+                — FloodSense Geo-Intelligence Lab
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     # Hero Header Banner (Flood & Geo-Hazard Command Center)
