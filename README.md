@@ -28,7 +28,7 @@ Flooding in India varies sharply across river basins, elevation gradients, monso
 3. **Exploratory Data Analysis (`notebooks/01_eda_and_preprocessing.ipynb`):** Audits schema, dtypes, missingness, duplicates, IQR outliers, target class balance, environmental distributions, correlations, and geographic patterns.
 4. **GIS Spatial Analysis (`src/gis_analysis.py`, `src/realtime_map.py`):** Performs point-in-polygon spatial joins (`gpd.sjoin`) between prediction points and ADM2 boundaries, computes projected polygon areas (`EPSG:7755`), scores `4,288` GeoNames villages, and queries live Open-Meteo/GloFAS conditions on map click.
 5. **ML Training & Spatial Evaluation (`src/train_models.py`, `src/predict.py`):** Trains 6 scikit-learn/XGBoost pipelines with `StratifiedGroupKFold` grouped by `state_name`, computes Train vs. Held-Out Test metrics, calibration curves, SHAP explanations, and external validation against `155` Open INDOFLOODS CWC gauges.
-6. **Interactive Dashboard & Model Lab (`app.py`, `src/model_lab.py`, `src/report_export.py`):** Provides an 8-section Dark Hydro-Intelligence Streamlit interface with custom CSV evaluation and PDF/CSV report export.
+6. **Interactive Dashboard & Model Lab (`app.py`, `src/model_lab.py`, `src/report_export.py`):** Provides an 8-section Light Geo-Hazard & Hydro-Intelligence Streamlit interface with dataset-aware GIS factor selection, custom CSV evaluation, and PDF/CSV report export.
 
 ---
 
@@ -95,7 +95,7 @@ All 6 models are evaluated on **717 matched Indian districts** (`391` Flooded, `
 ![FloodSense AI Hero Banner](assets/hero_banner.png)
 
 1. **1. Overview:** Total analyzed locations, Low/Moderate/High risk KPI cards, overall distribution pie chart, top 15 states bar chart, and CSV prediction export.
-2. **2. GIS Risk Map:** Interactive Folium map with OSM, Esri Terrain Topo, and Esri Satellite basemaps, ADM2 risk zones, ADM1 borders, Natural Earth rivers, 4,288 GeoNames villages, 155 CWC gauges, click-to-inspect popups, and live Open-Meteo/GloFAS weather lookup.
+2. **2. GIS Risk Map:** Interactive Folium map with a 9-option dataset-aware environmental/hydrological factor selector (risk, elevation, slope, rainfall, river proximity, land cover, drainage density, stream order, sinuosity), OSM / Esri Terrain Topo / Esri Satellite basemaps, ADM2 zones, ADM1 borders, Natural Earth rivers, 155 INDOFLOODS drainage catchments, 4,288 GeoNames villages, 155 CWC gauges, click-to-inspect popups, and live Open-Meteo/GloFAS weather lookup.
 3. **3. ML Model Comparison:** Train vs. Held-Out Test comparison table and bar chart, grouped metric comparison, 6 confusion matrices, SHAP global importance, reliability calibration curves, threshold verification, and external/ablation checks.
 4. **4. Environmental Analysis:** Rainfall & elevation histograms by flood label, slope & river distance boxplots by risk category, land-cover breakdown, and correlation heatmap.
 5. **5. Prediction Explorer:** Location selector showing exact 7 input features fed to the model, live `predict_proba` across all 6 saved models vs. Spatial CV OOF scores, local SHAP bar chart, live 30-day NASA POWER rainfall query, and an interactive What-If Simulator.
