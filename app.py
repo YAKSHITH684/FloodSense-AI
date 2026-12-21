@@ -39,8 +39,10 @@ from src.model_lab import (
 )
 from src.predict import classify_risk_level
 from src.realtime_map import (
+    LAND_COVER_COLORS,
     compute_dynamic_realtime_risk,
     fetch_live_flood_conditions,
+    get_available_gis_factors,
     lookup_clicked_area,
 )
 from src.report_export import generate_comparison_pdf_bytes
@@ -304,10 +306,11 @@ def load_dashboard_data() -> dict:
 
 @st.cache_data(show_spinner=False)
 def load_gis_layers() -> dict:
-    """Lazily load GeoJSON polygon and river layers only when GIS Risk Map is viewed."""
+    """Lazily load GeoJSON polygon, river, and catchment layers only when GIS Risk Map is viewed."""
     dist_geo_path = PROCESSED_DIR / "district_susceptibility.geojson"
     states_geo_path = GIS_RAW_DIR / "india_states.geojson"
     rivers_geo_path = PROCESSED_DIR / "india_rivers_clipped.geojson"
+    catchments_geo_path = PROCESSED_DIR / "indofloods_catchments.geojson"
 
     def _read_simplified(path, tol: float):
         if not path.exists():
@@ -320,6 +323,7 @@ def load_gis_layers() -> dict:
         "dist_geo": _read_simplified(dist_geo_path, 0.012),
         "states_geo": _read_simplified(states_geo_path, 0.015),
         "rivers_geo": _read_simplified(rivers_geo_path, 0.010),
+        "catchments_geo": _read_simplified(catchments_geo_path, 0.012),
     }
 
 
@@ -342,6 +346,61 @@ def render_risk_badge(risk: str) -> str:
     )
 
 
+def _interpolate_hex_color(value: float, vmin: float, vmax: float, palette: list[str]) -> str:
+    """Linearly map a numeric value onto a multi-stop hex color ramp."""
+    if not palette:
+        return "#38BDF8"
+    if vmax <= vmin:
+        return palette[len(palette) // 2]
+    t = float(np.clip((value - vmin) / (vmax - vmin), 0.0, 1.0))
+    scaled = t * (len(palette) - 1)
+    lo = int(np.floor(scaled))
+    hi = min(lo + 1, len(palette) - 1)
+    frac = scaled - lo
+    c0 = tuple(int(palette[lo].lstrip("#")[i : i + 2], 16) for i in (0, 2, 4))
+    c1 = tuple(int(palette[hi].lstrip("#")[i : i + 2], 16) for i in (0, 2, 4))
+    rgb = tuple(int(round(c0[i] + (c1[i] - c0[i]) * frac)) for i in range(3))
+    return f"#{rgb[0]:02x}{rgb[1]:02x}{rgb[2]:02x}"
+
+
+def _render_gis_legend_html(factor_spec: dict, values_series: pd.Series | None) -> str:
+    """Return compact HTML legend matching the active GIS environmental factor."""
+    label = factor_spec["label"]
+    desc = factor_spec.get("description", "")
+    if factor_spec["kind"] == "categorical":
+        if factor_spec["key"] == "risk_category":
+            color_map = UI_RISK_COLORS
+        else:
+            present = sorted(values_series.dropna().unique().tolist()) if values_series is not None else []
+            color_map = {k: LAND_COVER_COLORS.get(k, "#94A3B8") for k in present}
+        swatches = "".join(
+            f"<span style='display:inline-flex;align-items:center;gap:5px;margin-right:12px;font-size:0.8rem;color:#0F172A;'>"
+            f"<span style='width:12px;height:12px;border-radius:3px;background:{col};display:inline-block;border:1px solid #33415533;'></span>"
+            f"{name}</span>"
+            for name, col in color_map.items()
+        )
+        return (
+            f"<div style='background:#FFFFFF;border:1px solid #CBD5E1;border-radius:10px;padding:0.5rem 0.85rem;margin:0.35rem 0 0.65rem 0;'>"
+            f"<div style='font-size:0.78rem;font-weight:700;color:#334155;margin-bottom:0.25rem;'>{label} — <span style='font-weight:400;'>{desc}</span></div>"
+            f"<div style='display:flex;flex-wrap:wrap;gap:4px;'>{swatches}</div></div>"
+        )
+
+    palette = factor_spec.get("palette", ["#E0F2FE", "#0284C7", "#1E3A8A"])
+    unit = factor_spec.get("unit", "")
+    vmin = float(values_series.min()) if values_series is not None and not values_series.dropna().empty else 0.0
+    vmax = float(values_series.max()) if values_series is not None and not values_series.dropna().empty else 1.0
+    grad = ", ".join(palette)
+    return (
+        f"<div style='background:#FFFFFF;border:1px solid #CBD5E1;border-radius:10px;padding:0.5rem 0.85rem;margin:0.35rem 0 0.65rem 0;'>"
+        f"<div style='font-size:0.78rem;font-weight:700;color:#334155;margin-bottom:0.25rem;'>{label} — <span style='font-weight:400;'>{desc}</span></div>"
+        f"<div style='display:flex;align-items:center;gap:10px;'>"
+        f"<span style='font-size:0.78rem;color:#0F172A;font-variant-numeric:tabular-nums;'>{vmin:,.2f} {unit}</span>"
+        f"<div style='flex:1;height:12px;border-radius:6px;background:linear-gradient(90deg,{grad});border:1px solid #CBD5E1;'></div>"
+        f"<span style='font-size:0.78rem;color:#0F172A;font-variant-numeric:tabular-nums;'>{vmax:,.2f} {unit}</span>"
+        f"</div></div>"
+    )
+
+
 def build_folium_map(
     df_filtered: pd.DataFrame,
     dist_geo: gpd.GeoDataFrame | None,
@@ -354,11 +413,17 @@ def build_folium_map(
     show_rivers: bool,
     show_villages: bool,
     show_indofloods: bool,
+    catchments_geo: gpd.GeoDataFrame | None = None,
+    show_catchments: bool = False,
+    factor_spec: dict | None = None,
 ) -> folium.Map:
-    """Create interactive Folium GIS risk map with district zones, village markers, rivers, and gauges."""
+    """Create interactive Folium GIS risk & environmental factor map with districts, villages, rivers, catchments, and gauges."""
     center_lat = float(df_filtered["latitude"].mean()) if len(df_filtered) else 22.5
     center_lon = float(df_filtered["longitude"].mean()) if len(df_filtered) else 79.0
     zoom_start = 7 if len(df_filtered) <= 45 and len(df_filtered) > 0 else 5
+
+    active_source = factor_spec["source"] if factor_spec else "district"
+    active_key = factor_spec["key"] if factor_spec else "risk_category"
 
     m = folium.Map(location=[center_lat, center_lon], zoom_start=zoom_start, tiles="OpenStreetMap", control_scale=True)
     folium.TileLayer(
@@ -380,23 +445,117 @@ def build_folium_map(
         filtered_ids = set(df_filtered["shapeID"].tolist())
         sub_geo = dist_geo[dist_geo["shapeID"].isin(filtered_ids)].copy()
         if len(sub_geo) > 0:
-            sub_geo["prob_display"] = sub_geo["predicted_probability"].fillna(0).round(3)
-            sub_geo["risk_display"] = sub_geo["risk_category"].fillna("Unanalyzed")
+            # Sync active model predictions into district polygons
+            score_map = df_filtered.set_index("shapeID")["susceptibility_score"].to_dict()
+            risk_map = df_filtered.set_index("shapeID")["risk_category"].to_dict()
+            sub_geo["prob_display"] = sub_geo["shapeID"].map(score_map).fillna(sub_geo["predicted_probability"]).fillna(0).round(3)
+            sub_geo["risk_display"] = sub_geo["shapeID"].map(risk_map).fillna(sub_geo["risk_category"]).fillna("Unanalyzed")
+
+            # Compute per-polygon fill color for the selected district factor
+            if active_source == "district" and factor_spec is not None and active_key != "risk_category":
+                col = factor_spec["column"]
+                if factor_spec["kind"] == "categorical":
+                    sub_geo["fill_hex"] = sub_geo[col].fillna("No dominant class").map(lambda v: LAND_COVER_COLORS.get(str(v), "#94A3B8"))
+                    sub_geo["factor_display"] = sub_geo[col].fillna("Unknown").astype(str)
+                else:
+                    vals = pd.to_numeric(sub_geo[col], errors="coerce")
+                    vmin = float(vals.min()) if vals.notna().any() else 0.0
+                    vmax = float(vals.max()) if vals.notna().any() else 1.0
+                    pal = factor_spec.get("palette", ["#E0F2FE", "#0284C7", "#1E3A8A"])
+                    sub_geo["fill_hex"] = [
+                        _interpolate_hex_color(float(v), vmin, vmax, pal) if pd.notna(v) else "#CBD5E1"
+                        for v in vals
+                    ]
+                    unit = factor_spec.get("unit", "")
+                    sub_geo["factor_display"] = [f"{float(v):,.2f} {unit}".strip() if pd.notna(v) else "N/A" for v in vals]
+                fill_opacity = 0.52
+                layer_name = f"District Factor: {factor_spec['label']}"
+                tooltip_fields = ["shapeName", "factor_display", "risk_display", "prob_display"]
+                tooltip_aliases = ["District:", f"{factor_spec['label']}:", "Flood Risk:", "Susceptibility Score:"]
+            elif active_source == "catchment":
+                sub_geo["fill_hex"] = "#E2E8F0"
+                sub_geo["factor_display"] = sub_geo["risk_display"]
+                fill_opacity = 0.08
+                layer_name = "District Boundaries (ADM2)"
+                tooltip_fields = ["shapeName", "risk_display", "prob_display", "district_area_km2"]
+                tooltip_aliases = ["District:", "Risk Level:", "Susceptibility Score:", "Area (km²):"]
+            else:
+                sub_geo["fill_hex"] = sub_geo["risk_display"].map(lambda r: UI_RISK_COLORS.get(r, "#90A4AE"))
+                sub_geo["factor_display"] = sub_geo["risk_display"]
+                fill_opacity = 0.30
+                layer_name = "District Boundaries & Susceptibility"
+                tooltip_fields = ["shapeName", "risk_display", "prob_display", "district_area_km2"]
+                tooltip_aliases = ["District:", "Risk Level:", "Susceptibility Score:", "Area (km²):"]
+
+            keep_geo_cols = list(dict.fromkeys(["shapeName", "prob_display", "risk_display", "district_area_km2", "factor_display", "fill_hex", "geometry"]))
             folium.GeoJson(
-                sub_geo[["shapeName", "prob_display", "risk_display", "district_area_km2", "geometry"]].to_json(),
-                name="District Boundaries & Susceptibility",
-                style_function=lambda feat: {
-                    "fillColor": UI_RISK_COLORS.get(feat["properties"].get("risk_display"), "#90A4AE"),
+                sub_geo[keep_geo_cols].to_json(),
+                name=layer_name,
+                style_function=lambda feat, fo=fill_opacity: {
+                    "fillColor": feat["properties"].get("fill_hex", "#90A4AE"),
                     "color": "#334155",
-                    "weight": 0.7,
-                    "fillOpacity": 0.28,
+                    "weight": 0.65,
+                    "fillOpacity": fo,
                 },
                 tooltip=folium.GeoJsonTooltip(
-                    fields=["shapeName", "risk_display", "prob_display", "district_area_km2"],
-                    aliases=["District:", "Risk Level:", "Susceptibility Score:", "Area (km²):"],
+                    fields=tooltip_fields,
+                    aliases=tooltip_aliases,
                     localize=True,
                 ),
             ).add_to(m)
+
+    if (show_catchments or active_source == "catchment") and catchments_geo is not None and len(catchments_geo) > 0:
+        c_geo = catchments_geo.copy()
+        if active_source == "catchment" and factor_spec is not None:
+            c_col = factor_spec["column"]
+            c_vals = pd.to_numeric(c_geo[c_col], errors="coerce")
+            c_vmin = float(c_vals.min()) if c_vals.notna().any() else 0.0
+            c_vmax = float(c_vals.max()) if c_vals.notna().any() else 1.0
+            c_pal = factor_spec.get("palette", ["#ECFEFF", "#06B6D4", "#164E63"])
+            c_geo["fill_hex"] = [
+                _interpolate_hex_color(float(v), c_vmin, c_vmax, c_pal) if pd.notna(v) else "#CBD5E1"
+                for v in c_vals
+            ]
+            c_fill_opacity = 0.48
+            c_weight = 1.15
+            c_dash = None
+            c_layer_name = f"Drainage Catchments: {factor_spec['label']}"
+        else:
+            c_geo["fill_hex"] = "#0EA5E9"
+            c_fill_opacity = 0.07
+            c_weight = 1.25
+            c_dash = "4, 4"
+            c_layer_name = "Drainage Catchments (INDOFLOODS, 155)"
+
+        c_geo["station_disp"] = c_geo["station"].fillna("Unknown")
+        c_geo["basin_disp"] = c_geo["basin"].fillna("Unknown")
+        c_geo["order_disp"] = c_geo["stream_order"].fillna(0).astype(int)
+        c_geo["dd_disp"] = c_geo["drainage_density_km_km2"].fillna(0).round(4)
+        c_geo["sin_disp"] = c_geo["sinuosity_index"].fillna(0).round(3)
+        c_geo["area_disp"] = c_geo["drainage_area_km2"].fillna(0).round(1)
+        folium.GeoJson(
+            c_geo[["station_disp", "basin_disp", "order_disp", "dd_disp", "sin_disp", "area_disp", "fill_hex", "geometry"]].to_json(),
+            name=c_layer_name,
+            style_function=lambda feat, fo=c_fill_opacity, wt=c_weight, da=c_dash: {
+                "fillColor": feat["properties"].get("fill_hex", "#0EA5E9"),
+                "color": "#0369A1",
+                "weight": wt,
+                "fillOpacity": fo,
+                **({"dashArray": da} if da else {}),
+            },
+            tooltip=folium.GeoJsonTooltip(
+                fields=["station_disp", "basin_disp", "order_disp", "dd_disp", "sin_disp", "area_disp"],
+                aliases=[
+                    "Catchment Station:",
+                    "River Basin:",
+                    "Stream Order:",
+                    "Drainage Density (km/km²):",
+                    "Sinuosity Index:",
+                    "Drainage Area (km²):",
+                ],
+                localize=True,
+            ),
+        ).add_to(m)
 
     if show_states and states_geo is not None:
         folium.GeoJson(
@@ -433,12 +592,12 @@ def build_folium_map(
         )
         folium.CircleMarker(
             location=[float(row["latitude"]), float(row["longitude"])],
-            radius=5.5,
+            radius=5.0,
             color=color,
             fill=True,
             fill_color=color,
-            fill_opacity=0.88,
-            weight=1.2,
+            fill_opacity=0.86,
+            weight=1.1,
             tooltip=f"{row['location_name']} | {row['risk_category']} ({row['susceptibility_score']:.2f})",
             popup=folium.Popup(popup_html, max_width=295),
         ).add_to(markers_fg)
@@ -469,12 +628,18 @@ def build_folium_map(
             v_parent = MarkerCluster(name="Village-Level Risk Layer (GeoNames)") if use_cluster else folium.FeatureGroup(name="Village-Level Risk Layer (GeoNames)")
             for _, v in v_sub.iterrows():
                 v_color = UI_RISK_COLORS.get(v["risk_category"], "#38BDF8")
+                v_slope = f"{v['slope_deg']:.2f}°" if "slope_deg" in v.index and pd.notna(v["slope_deg"]) else "N/A"
+                v_rain = f"{v['rainfall_mm']:.0f} mm" if "rainfall_mm" in v.index and pd.notna(v["rainfall_mm"]) else "N/A"
+                v_lc = str(v["land_cover"]) if "land_cover" in v.index and pd.notna(v["land_cover"]) else "N/A"
                 v_popup = (
-                    f"<div style='font-family:sans-serif;min-width:200px;color:#0F172A;'>"
+                    f"<div style='font-family:sans-serif;min-width:215px;color:#0F172A;'>"
                     f"<b>Village/Town:</b> {v['name']}<br>"
                     f"<b>District:</b> {v['district_name']}, {v['state_name']}<br>"
                     f"<b>Susceptibility:</b> {v['susceptibility_score']:.3f} ({v['risk_category']})<br>"
-                    f"<b>Elevation:</b> {v['elevation_m']:.0f} m | <b>River Dist:</b> {v['river_distance_km']:.1f} km"
+                    f"<hr style='margin:4px 0;'>"
+                    f"<b>Elevation:</b> {v['elevation_m']:.0f} m | <b>Slope:</b> {v_slope}<br>"
+                    f"<b>Rainfall:</b> {v_rain} | <b>River Dist:</b> {v['river_distance_km']:.1f} km<br>"
+                    f"<b>Land Cover:</b> {v_lc}"
                     f"</div>"
                 )
                 folium.CircleMarker(
@@ -486,7 +651,7 @@ def build_folium_map(
                     fill_opacity=0.92,
                     weight=0.8,
                     tooltip=f"Village: {v['name']} ({v['district_name']}) | {v['risk_category']} ({v['susceptibility_score']:.2f})",
-                    popup=folium.Popup(v_popup, max_width=260),
+                    popup=folium.Popup(v_popup, max_width=270),
                 ).add_to(v_parent)
             v_parent.add_to(m)
 
@@ -566,17 +731,28 @@ def main() -> None:
     with st.sidebar.expander("Environmental Filters", expanded=False):
         max_elev_bound = int(np.ceil(float(df_view["elevation_m"].max())))
         elev_limit = st.slider("Max Elevation (m)", min_value=0, max_value=max_elev_bound, value=max_elev_bound, step=50)
+        max_slope_bound = float(np.ceil(float(df_view["slope_deg"].max())))
+        slope_limit = st.slider("Max Terrain Slope (°)", min_value=0.0, max_value=max_slope_bound, value=max_slope_bound, step=0.5)
         max_rain_bound = int(np.ceil(float(df_view["rainfall_mm"].max())))
         min_rain = st.slider("Min Annual Rainfall (mm)", min_value=0, max_value=max_rain_bound, value=0, step=50)
         max_rdist_bound = int(np.ceil(float(df_view["river_distance_km"].max())))
         rdist_limit = st.slider("Max River Distance (km)", min_value=0, max_value=max_rdist_bound, value=max_rdist_bound, step=5)
+        all_land_covers = sorted(df_view["land_cover"].dropna().unique().tolist())
+        selected_land_covers = st.multiselect(
+            "Land Cover Classes (optional)",
+            options=all_land_covers,
+            default=[],
+        )
 
     df_filtered = df_view[
         (df_view["risk_category"].isin(selected_risks))
         & (df_view["elevation_m"] <= elev_limit)
+        & (df_view["slope_deg"] <= slope_limit)
         & (df_view["rainfall_mm"] >= min_rain)
         & (df_view["river_distance_km"] <= rdist_limit)
     ].copy()
+    if selected_land_covers:
+        df_filtered = df_filtered[df_filtered["land_cover"].isin(selected_land_covers)].copy()
     if selected_regions:
         df_filtered = df_filtered[df_filtered["macro_region"].isin(selected_regions)].copy()
     if selected_states:
@@ -744,20 +920,52 @@ def main() -> None:
     # SECTION 2: GIS RISK MAP (Real-Time + District & Village-Level)
     # =========================================================================
     elif section == "2. GIS Risk Map":
-        st.subheader("Real-Time GIS Flood Risk Map (District & Village Level)")
+        st.subheader("Real-Time GIS Flood Risk & Environmental Factor Map")
         st.caption(
-            "Click any district polygon, village marker, or coordinate on the map to inspect its static ML susceptibility score, "
-            "nearest village elevation, and live Open-Meteo rainfall + GloFAS river discharge. "
-            "(Filter by State in the sidebar to render every individual village marker unclustered.)"
+            "Select any available environmental or drainage factor below to recolor the GIS polygons, "
+            "or click any district, village, catchment, or coordinate to inspect static ML susceptibility, "
+            "drainage characteristics, and live Open-Meteo rainfall + GloFAS river discharge."
         )
         gis_layers = load_gis_layers()
+        dist_geo = gis_layers["dist_geo"]
+        catchments_geo = gis_layers["catchments_geo"]
 
-        m_col1, m_col2, m_col3, m_col4, m_col5 = st.columns(5)
-        show_districts = m_col1.checkbox("District Zones (ADM2)", value=True)
-        show_villages = m_col2.checkbox("Village Layer (4,288)", value=True)
-        show_states = m_col3.checkbox("State Borders (ADM1)", value=True)
+        avail_factors = get_available_gis_factors(dist_geo=dist_geo, catchments_geo=catchments_geo)
+        factor_keys = list(avail_factors.keys())
+        f_col1, f_col2 = st.columns([1.4, 2.0])
+        with f_col1:
+            selected_factor_key = st.selectbox(
+                "Map Environmental / Hydrological Factor (Dataset-Aware)",
+                options=factor_keys,
+                index=0 if factor_keys else None,
+                format_func=lambda k: avail_factors[k]["label"],
+                help="Only factors backed by non-null columns in the loaded GeoJSON datasets are listed here.",
+            )
+        with f_col2:
+            avail_names = ", ".join(spec["label"] for spec in avail_factors.values())
+            st.info(
+                f"**{len(avail_factors)} selectable map factors detected** from loaded datasets: {avail_names}",
+            )
+
+        active_factor = avail_factors.get(selected_factor_key) if selected_factor_key else None
+        if active_factor is not None:
+            legend_src = dist_geo[dist_geo["shapeID"].isin(set(df_filtered["shapeID"].tolist()))] if (active_factor["source"] == "district" and dist_geo is not None) else catchments_geo
+            legend_vals = legend_src[active_factor["column"]] if (legend_src is not None and active_factor["column"] in legend_src.columns) else None
+            st.markdown(_render_gis_legend_html(active_factor, legend_vals), unsafe_allow_html=True)
+
+        m_col1, m_col2, m_col3, m_col4, m_col5, m_col6 = st.columns(6)
+        show_districts = m_col1.checkbox("District Zones", value=True)
+        show_villages = m_col2.checkbox("Villages (4,288)", value=True)
+        show_states = m_col3.checkbox("State Borders", value=True)
         show_rivers = m_col4.checkbox("Major Rivers", value=True)
-        show_indo = m_col5.checkbox("CWC Gauges (155)", value=False)
+        catchment_default = bool(active_factor and active_factor["source"] == "catchment")
+        show_catchments = m_col5.checkbox(
+            f"Drainage ({len(catchments_geo) if catchments_geo is not None else 0})",
+            value=catchment_default,
+            disabled=catchments_geo is None,
+            help="Toggle INDOFLOODS river catchment polygons with stream order, drainage density, and sinuosity metrics.",
+        )
+        show_indo = m_col6.checkbox("CWC Gauges (155)", value=False)
 
         live_on_click = st.checkbox(
             "Fetch Live Open-Meteo Rainfall & GloFAS River Discharge when clicking an area",
@@ -766,7 +974,7 @@ def main() -> None:
 
         fmap = build_folium_map(
             df_filtered=df_filtered,
-            dist_geo=gis_layers["dist_geo"],
+            dist_geo=dist_geo,
             states_geo=gis_layers["states_geo"],
             rivers_geo=gis_layers["rivers_geo"],
             indo_df=data["indo"],
@@ -776,6 +984,9 @@ def main() -> None:
             show_rivers=show_rivers,
             show_villages=show_villages,
             show_indofloods=show_indo,
+            catchments_geo=catchments_geo,
+            show_catchments=show_catchments,
+            factor_spec=active_factor,
         )
 
         map_state = st_folium(
@@ -797,11 +1008,13 @@ def main() -> None:
                 clat,
                 clng,
                 preds_df=df_filtered,
-                dist_geo=gis_layers["dist_geo"],
+                dist_geo=dist_geo,
                 villages_df=data.get("villages"),
+                catchments_geo=catchments_geo,
             )
             dist_row = resolved["district_row"]
             vill_row = resolved["village_row"]
+            catch_row = resolved.get("catchment_row")
 
             if dist_row is not None:
                 st.markdown("---")
@@ -846,6 +1059,19 @@ def main() -> None:
                     unsafe_allow_html=True,
                 )
 
+                if catch_row is not None:
+                    st.markdown(
+                        f"<div class='section-card'>"
+                        f"<b>Enclosing Drainage Catchment (INDOFLOODS):</b> {catch_row['station']} ({catch_row['basin']} Basin)<br>"
+                        f"<b>Stream Order:</b> <code>{int(catch_row['stream_order']) if pd.notna(catch_row['stream_order']) else 'N/A'}</code> | "
+                        f"<b>Drainage Density:</b> <code>{catch_row['drainage_density_km_km2']:.4f} km/km²</code> | "
+                        f"<b>Sinuosity Index:</b> <code>{catch_row['sinuosity_index']:.3f}</code> | "
+                        f"<b>Catchment Area:</b> <code>{catch_row['drainage_area_km2']:,.1f} km²</code> | "
+                        f"<b>Relief:</b> <code>{catch_row['catchment_relief_m']:.0f} m</code>"
+                        f"</div>",
+                        unsafe_allow_html=True,
+                    )
+
                 if live_cond.get("available") and live_cond.get("daily_dates"):
                     fc_df = pd.DataFrame(
                         {"Date": live_cond["daily_dates"], "Precipitation (mm)": live_cond["daily_rain_mm"]}
@@ -859,13 +1085,18 @@ def main() -> None:
                     )
                     st.plotly_chart(style_plotly(fig_fc), width="stretch")
 
-        with st.expander("Inspect Spatial Join Output Table (District + Village Summary)"):
+        with st.expander("Inspect Spatial Join Output Table (District + Village + Drainage Catchments)"):
             sjoin_cols = [
                 "location_name",
                 "latitude",
                 "longitude",
                 "joined_district",
                 "joined_state",
+                "elevation_m",
+                "slope_deg",
+                "rainfall_mm",
+                "river_distance_km",
+                "land_cover",
                 "district_area_km2",
                 "susceptibility_score",
                 "risk_category",
@@ -876,7 +1107,13 @@ def main() -> None:
                 st.markdown("**Village-Level Sample (Filtered Districts)**")
                 v_filt = data["villages"][data["villages"]["shapeID"].isin(set(df_filtered["shapeID"].tolist()))]
                 st.dataframe(
-                    v_filt[["name", "district_name", "state_name", "elevation_m", "river_distance_km", "susceptibility_score", "risk_category"]].head(100),
+                    v_filt[["name", "district_name", "state_name", "elevation_m", "slope_deg", "rainfall_mm", "river_distance_km", "land_cover", "susceptibility_score", "risk_category"]].head(100),
+                    width="stretch",
+                )
+            if catchments_geo is not None and len(catchments_geo) > 0:
+                st.markdown("**INDOFLOODS Drainage Catchments (155 Gauged Basins)**")
+                st.dataframe(
+                    catchments_geo[["gauge_id", "station", "river", "basin", "state", "stream_order", "drainage_area_km2", "drainage_density_km_km2", "sinuosity_index", "catchment_relief_m", "land_cover"]].head(100),
                     width="stretch",
                 )
 

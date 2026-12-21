@@ -11,7 +11,9 @@ Uses:
 from __future__ import annotations
 
 import logging
+import tempfile
 import zipfile
+from pathlib import Path
 from typing import Any
 
 import geopandas as gpd
@@ -25,6 +27,7 @@ from src.config import (
     CRS_GEO,
     FEATURE_COLUMNS,
     GIS_RAW_DIR,
+    INDOFLOODS_RAW_DIR,
     MODELS_DIR,
     PROCESSED_DIR,
     RISK_COLORS,
@@ -258,17 +261,221 @@ def fetch_live_flood_conditions(latitude: float, longitude: float) -> dict[str, 
     return result
 
 
+def build_indofloods_catchments_layer(
+    force_refresh: bool = False,
+    simplify_tol: float = 0.015,
+) -> gpd.GeoDataFrame:
+    """Build simplified GeoJSON of INDOFLOODS catchments joined with drainage metrics."""
+    out_path = PROCESSED_DIR / "indofloods_catchments.geojson"
+    if out_path.exists() and not force_refresh:
+        return gpd.read_file(out_path).to_crs(CRS_GEO)
+
+    zip_path = INDOFLOODS_RAW_DIR / "catchments_shapefiles_indofloods.zip"
+    cc_path = INDOFLOODS_RAW_DIR / "catchment_characteristics_indofloods.csv"
+    meta_path = INDOFLOODS_RAW_DIR / "metadata_indofloods.csv"
+    if not zip_path.exists() or not cc_path.exists() or not meta_path.exists():
+        raise FileNotFoundError("INDOFLOODS catchment shapefiles or metadata CSVs are missing.")
+
+    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+    cc = pd.read_csv(cc_path)
+    meta = pd.read_csv(meta_path)
+
+    # Extract and load all gauge catchment polygons in EPSG:4326
+    records: list[dict[str, Any]] = []
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        with zipfile.ZipFile(zip_path) as zf:
+            zf.extractall(tmp_dir)
+        for shp_path in sorted(Path(tmp_dir).rglob("*.shp")):
+            gdf = gpd.read_file(shp_path)
+            if gdf.empty:
+                continue
+            if gdf.crs is None:
+                gdf = gdf.set_crs(CRS_GEO)
+            else:
+                gdf = gdf.to_crs(CRS_GEO)
+            geom = gdf.geometry.union_all() if hasattr(gdf.geometry, "union_all") else gdf.geometry.unary_union
+            if geom is None or geom.is_empty:
+                continue
+            records.append({"gauge_id": shp_path.stem, "geometry": geom})
+
+    catch_gdf = gpd.GeoDataFrame(records, crs=CRS_GEO)
+
+    cc_clean = pd.DataFrame(
+        {
+            "gauge_id": cc["GaugeID"],
+            "stream_order": pd.to_numeric(cc["Stream Order"], errors="coerce"),
+            "drainage_area_km2": pd.to_numeric(cc["Drainage Area"], errors="coerce").round(2),
+            # Raw INDOFLOODS Drainage Density is m / m^2 (= 1/m); multiply by 1000 for km / km^2
+            "drainage_density_km_km2": (pd.to_numeric(cc["Drainage Density"], errors="coerce") * 1000.0).round(4),
+            "drainage_texture": pd.to_numeric(cc["Drainage Texture"], errors="coerce").round(6),
+            "drainage_intensity": pd.to_numeric(cc["Drainage Intensity"], errors="coerce").round(6),
+            "sinuosity_index": pd.to_numeric(cc["Sinuosity Index"], errors="coerce").round(3),
+            "catchment_relief_m": pd.to_numeric(cc["Catchment Relief"], errors="coerce").round(1),
+            "relief_ratio": pd.to_numeric(cc["Relief Ratio"], errors="coerce").round(5),
+            "land_cover": cc["Land cover"].fillna("No dominant class"),
+        }
+    )
+
+    meta_clean = pd.DataFrame(
+        {
+            "gauge_id": meta["GaugeID"],
+            "station": meta["Station"].fillna("Unknown"),
+            "river": meta["River Name/ Tributory/ SubTributory"].fillna("Unknown")
+            if "River Name/ Tributory/ SubTributory" in meta.columns
+            else meta.get("River", pd.Series("Unknown", index=meta.index)).fillna("Unknown"),
+            "basin": meta["Basin"].fillna("Unknown"),
+            "state": meta["State"].fillna("Unknown"),
+        }
+    )
+
+    merged = catch_gdf.merge(meta_clean, on="gauge_id", how="left").merge(cc_clean, on="gauge_id", how="left")
+    if simplify_tol and simplify_tol > 0:
+        merged["geometry"] = merged.geometry.simplify(simplify_tol, preserve_topology=True)
+    merged = merged[~merged.geometry.is_empty].copy()
+    merged = gpd.GeoDataFrame(merged, geometry="geometry", crs=CRS_GEO)
+    merged.to_file(out_path, driver="GeoJSON")
+    logger.info("Built INDOFLOODS drainage catchments GeoJSON with %d polygons at %s.", len(merged), out_path)
+    return merged
+
+
+# Catalog of environmental & hydrological layers selectable on the GIS map
+GIS_FACTOR_SPECS: list[dict[str, Any]] = [
+    {
+        "key": "risk_category",
+        "label": "Flood Susceptibility Risk",
+        "source": "district",
+        "column": "risk_category",
+        "kind": "categorical",
+        "unit": "",
+        "description": "ML flood susceptibility class (Low / Moderate / High)",
+    },
+    {
+        "key": "elevation_m",
+        "label": "Elevation (m)",
+        "source": "district",
+        "column": "elevation_m",
+        "kind": "continuous",
+        "unit": "m",
+        "palette": ["#15803D", "#84CC16", "#FACC15", "#B45309", "#78350F"],
+        "description": "Copernicus DEM GLO-30 terrain elevation",
+    },
+    {
+        "key": "slope_deg",
+        "label": "Terrain Slope (°)",
+        "source": "district",
+        "column": "slope_deg",
+        "kind": "continuous",
+        "unit": "°",
+        "palette": ["#FEF9C3", "#FDE047", "#FB923C", "#EA580C", "#991B1B"],
+        "description": "3×3 Horn terrain slope derived from Copernicus DEM",
+    },
+    {
+        "key": "rainfall_mm",
+        "label": "Annual Rainfall (mm)",
+        "source": "district",
+        "column": "rainfall_mm",
+        "kind": "continuous",
+        "unit": "mm/yr",
+        "palette": ["#E0F2FE", "#7DD3FC", "#0284C7", "#1D4ED8", "#1E3A8A"],
+        "description": "NASA POWER mean annual precipitation (PRECTOTCORR)",
+    },
+    {
+        "key": "river_distance_km",
+        "label": "River Proximity (km)",
+        "source": "district",
+        "column": "river_distance_km",
+        "kind": "continuous",
+        "unit": "km",
+        # Closer to rivers = higher attention (deep blue/teal); farther = pale
+        "palette": ["#0C4A6E", "#0284C7", "#38BDF8", "#BAE6FD", "#F1F5F9"],
+        "description": "Distance to nearest Natural Earth 10m river (EPSG:7755)",
+    },
+    {
+        "key": "land_cover",
+        "label": "Land Cover Class",
+        "source": "district",
+        "column": "land_cover",
+        "kind": "categorical",
+        "unit": "",
+        "description": "ESA WorldCover 10m v200 dominant land-cover class",
+    },
+    {
+        "key": "drainage_density_km_km2",
+        "label": "Drainage Density (km/km²)",
+        "source": "catchment",
+        "column": "drainage_density_km_km2",
+        "kind": "continuous",
+        "unit": "km/km²",
+        "palette": ["#ECFEFF", "#67E8F9", "#06B6D4", "#0E7490", "#164E63"],
+        "description": "INDOFLOODS catchment total stream length per unit area",
+    },
+    {
+        "key": "stream_order",
+        "label": "Stream Order (Drainage Pattern)",
+        "source": "catchment",
+        "column": "stream_order",
+        "kind": "continuous",
+        "unit": "order",
+        "palette": ["#DBEAFE", "#93C5FD", "#3B82F6", "#1D4ED8", "#1E3A8A"],
+        "description": "INDOFLOODS Strahler stream order across 155 CWC catchments",
+    },
+    {
+        "key": "sinuosity_index",
+        "label": "Channel Sinuosity Index",
+        "source": "catchment",
+        "column": "sinuosity_index",
+        "kind": "continuous",
+        "unit": "ratio",
+        "palette": ["#F3E8FF", "#D8B4FE", "#A855F7", "#7E22CE", "#581C87"],
+        "description": "INDOFLOODS ratio of flow length to downvalley length",
+    },
+]
+
+LAND_COVER_COLORS = {
+    "Tree cover": "#15803D",
+    "Shrubland": "#84CC16",
+    "Grassland": "#BEF264",
+    "Cropland": "#F59E0B",
+    "Built-up": "#EF4444",
+    "Bare / sparse vegetation": "#D6D3D1",
+    "Snow and ice": "#E0F2FE",
+    "Permanent water bodies": "#0284C7",
+    "Herbaceous wetland": "#0D9488",
+    "Mangroves": "#065F46",
+    "Moss and lichen": "#A3E635",
+    "No dominant class": "#94A3B8",
+}
+
+
+def get_available_gis_factors(
+    dist_geo: gpd.GeoDataFrame | None,
+    catchments_geo: gpd.GeoDataFrame | None,
+) -> dict[str, dict[str, Any]]:
+    """Return GIS factor layers actually backed by non-null columns in the loaded datasets."""
+    available: dict[str, dict[str, Any]] = {}
+    for spec in GIS_FACTOR_SPECS:
+        source_gdf = dist_geo if spec["source"] == "district" else catchments_geo
+        col = spec["column"]
+        if source_gdf is None or len(source_gdf) == 0 or col not in source_gdf.columns:
+            continue
+        if source_gdf[col].dropna().empty:
+            continue
+        available[spec["key"]] = spec
+    return available
+
+
 def lookup_clicked_area(
     click_lat: float,
     click_lon: float,
     preds_df: pd.DataFrame,
     dist_geo: gpd.GeoDataFrame | None,
     villages_df: pd.DataFrame | None,
+    catchments_geo: gpd.GeoDataFrame | None = None,
 ) -> dict[str, Any]:
-    """Resolve a clicked map coordinate to its enclosing district polygon and nearest village."""
+    """Resolve a clicked map coordinate to its enclosing district, nearest village, and drainage catchment."""
     matched_district = None
+    pt = Point(click_lon, click_lat)
     if dist_geo is not None and len(dist_geo) > 0:
-        pt = Point(click_lon, click_lat)
         hits = dist_geo[dist_geo.geometry.contains(pt)]
         if len(hits) > 0:
             hit_id = hits.iloc[0]["shapeID"]
@@ -290,9 +497,19 @@ def lookup_clicked_area(
         vd2 = (v_sub["latitude"] - click_lat) ** 2 + (v_sub["longitude"] - click_lon) ** 2
         nearest_village = v_sub.loc[vd2.idxmin()]
 
+    matched_catchment = None
+    if catchments_geo is not None and len(catchments_geo) > 0:
+        c_hits = catchments_geo[catchments_geo.geometry.contains(pt)]
+        if len(c_hits) > 0:
+            # Prefer smallest enclosing catchment when basins are nested
+            if "drainage_area_km2" in c_hits.columns and c_hits["drainage_area_km2"].notna().any():
+                c_hits = c_hits.sort_values("drainage_area_km2", ascending=True)
+            matched_catchment = c_hits.iloc[0]
+
     return {
         "district_row": matched_district,
         "village_row": nearest_village,
+        "catchment_row": matched_catchment,
     }
 
 
@@ -300,3 +517,5 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     v = build_india_villages_layer()
     print(f"Villages generated: {v.shape}, risk counts: {v['risk_category'].value_counts().to_dict()}")
+    c = build_indofloods_catchments_layer(force_refresh=True)
+    print(f"Catchments generated: {c.shape}, CRS: {c.crs}")

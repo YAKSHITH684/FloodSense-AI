@@ -177,7 +177,7 @@ jupyter lab notebooks/01_eda_and_preprocessing.ipynb
 
 ### Future Improvements
 1. Sub-district raster grid inference (30 m DEM + 10 m WorldCover tile scoring) for continuous inundation heatmaps.
-2. Integration of Topographic Wetness Index (TWI), soil moisture, and drainage accumulation layers from HydroSHEDS.
+2. Integration of Topographic Wetness Index (TWI), soil moisture, and full-India HydroSHEDS flow accumulation rasters (complementing the INDOFLOODS 155-basin drainage catchment layer now on the GIS map).
 3. Post-hoc isotonic/Platt probability calibration pipelines across all 6 spatial-CV models.
 
 ### AI Tools Used & Validation
